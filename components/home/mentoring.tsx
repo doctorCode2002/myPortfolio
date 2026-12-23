@@ -5,7 +5,7 @@ import type { Dictionary } from "@/app/[lang]/dictionaries";
 
 const STUDENTS = ["tasneemB", "tayma", "nourAldin"] as const;
 
-/** Mentoring: what I teach, what students say, all on one pen line. */
+/** Mentoring: what I teach, what students say, and an invitation. */
 export function HomeMentoring({ dict }: { dict: Dictionary }): ReactNode {
   const quotes = STUDENTS.map((id) => ({ id, ...dict.mentoring.items[id] }));
 

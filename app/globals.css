@@ -536,208 +536,170 @@ html[data-theme="dark"] .hero-fill {
 }
 
 /* ---------------------------------------------------------------- course
-   Mentoring. A plain column first; the sideways version is below it, and
-   course.tsx moves the track and draws the line. */
+   Mentoring. The words show their logo and note at rest; with motion on,
+   course.tsx sets data-live and only the word in use (data-on) keeps them. */
 
-.course-stage {
-  padding: 6rem 1.25rem;
+.lessons {
+  --word: min(10.5vw, 7rem);
 }
 
-.course-line,
-.course-chrome {
-  display: none;
+.lesson {
+  display: flex;
+  align-items: baseline;
+  width: 100%;
+  cursor: pointer;
+  font-size: var(--word);
+  line-height: 1.1;
+  text-align: start;
+  white-space: nowrap;
 }
 
-.course-logo {
-  display: inline-block;
-  width: auto;
+.lesson-logo {
+  flex: none;
+  align-self: center;
+  width: 0.74em;
   height: 0.74em;
   margin-inline-end: 0.16em;
-  vertical-align: baseline;
+  object-fit: contain;
 }
 
-.course-track {
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
-}
-
-.course-title,
-.course-word {
-  font-size: clamp(3rem, 13vw, 9rem);
-  line-height: 0.95;
+.lesson-word {
   font-weight: 900;
   letter-spacing: -0.04em;
 }
 
-.course-body {
-  max-width: 34rem;
-  font-size: clamp(1.125rem, 2vw, 1.5rem);
-  line-height: 1.35;
-  font-weight: 500;
-}
-
-.course-stop {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 1.5rem;
-}
-
-.course-note {
+.lesson-note {
+  margin-inline-start: 0.3em;
+  padding-inline-end: 0.1em;
   color: var(--mark);
   font-family: var(--font-hand);
-  font-size: clamp(2.25rem, 8vw, 5rem);
+  font-size: 0.56em;
   line-height: 0.9;
   rotate: -3deg;
 }
 
+[data-live] {
+  .lesson-logo {
+    transform: scale(0) rotate(-50deg);
+    transition: transform 0.2s ease-in;
+  }
+
+  .lesson-word {
+    transform: translateX(-0.9em);
+    color: var(--muted-foreground);
+    transition:
+      transform 0.45s cubic-bezier(0.2, 0.7, 0.1, 1),
+      color 0.2s;
+  }
+
+  .lesson-note {
+    clip-path: inset(-20% 110% -20% -10%);
+    transition: clip-path 0.15s;
+  }
+
+  [data-on] .lesson-logo {
+    transform: none;
+    transition: transform 0.6s cubic-bezier(0.3, 2.1, 0.45, 1) 0.08s;
+  }
+
+  [data-on] .lesson-word {
+    transform: none;
+    color: var(--foreground);
+  }
+
+  [data-on] .lesson-note {
+    clip-path: inset(-20% -10% -20% -10%);
+    transition: clip-path 0.5s ease-in-out 0.25s;
+  }
+}
+
+.pile {
+  /* The page's colour, read here because the slips have their own. */
+  --edge: var(--background);
+  width: min(100%, 27rem);
+  margin-inline: auto;
+}
+
+/* The top card shows the focus outline instead. */
+.pile .pile-cards {
+  height: 25rem;
+  outline: none;
+}
+
+.pile-slip {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 100%;
+  padding: 1.75rem;
+  border: 3px solid var(--edge);
+}
+
+.pile-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 2.5rem;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Nothing can move the pile, so it is a column. */
+@media (scripting: none) {
+  .pile .pile-cards {
+    height: auto;
+  }
+
+  .pile-cards * {
+    position: static !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .pile-slip {
+    margin-bottom: 1.5rem;
+  }
+
+  .pile-foot {
+    display: none;
+  }
+}
+
+/* The chrome line runs under the words from edge to edge, and its loop stands
+   beside them, as tall as the letters. */
 .course-end {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2rem;
+  padding-block: clamp(6rem, 12vw, 11rem);
 }
 
-.course-slip {
-  display: flex;
-  max-width: 34rem;
-  min-height: 20rem;
-  padding: 1.5rem;
+.course-turn {
+  font-size: min(14.5vw, 17rem);
+  line-height: 0.92;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.course-stroke {
+  --bleed: 1.25rem;
+  width: calc(100% + 2 * var(--bleed));
+  max-width: none;
+  margin: -14vw calc(var(--bleed) * -1) clamp(2rem, 4vw, 4rem);
+  filter: drop-shadow(0 0.5vw 0.5vw rgb(43 47 240 / 0.25));
+  pointer-events: none;
 }
 
 @media (min-width: 640px) {
-  .course-stage {
-    padding: 8rem 2.5rem;
-  }
-
-  .course-slip {
-    padding: 2rem;
+  .course-stroke {
+    --bleed: 2.5rem;
   }
 }
 
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 560px) {
-  /* A box, not padding: sticky only holds inside the content. */
-  .course::after {
-    content: "";
-    display: block;
-    height: var(--run, 500vw);
-  }
-
-  .course-stage {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-    padding: 0;
-    overflow: clip;
-  }
-
-  .course-line,
-  .course-chrome {
-    display: block;
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    stroke-width: clamp(6px, 1.1svh, 12px);
-  }
-
-  [data-chrome] .course-line {
-    display: none;
-  }
-
-  /* Pops up from the line when it gets there, and back down on the way back. */
-  .course-logo {
-    transform: scale(0) rotate(-50deg);
-    transform-origin: 50% 100%;
-    transition: transform 0.25s ease-in;
-  }
-
-  .course-logo[data-on] {
-    transform: none;
-    transition: transform 0.65s cubic-bezier(0.3, 2.1, 0.45, 1);
-  }
-
-  .course-track {
-    position: relative;
-    flex-direction: row;
-    align-items: center;
-    gap: 0;
-    width: max-content;
-    height: 100%;
-    padding-inline: 1.25rem max(1.25rem, 7vw);
-    --wave: 11svh;
-    will-change: transform;
-  }
-
-  .course-title {
-    font-size: min(32svh, 36vw);
-    white-space: nowrap;
-  }
-
-  .course-body {
-    width: min(74vw, 27rem);
-    margin-inline: clamp(3rem, 8vw, 8rem) 0;
-  }
-
-  .course-stop {
-    position: relative;
-    display: block;
-    margin-inline-start: clamp(9rem, 28svh, 20rem);
-    translate: 0 var(--wave);
-  }
-
-  .course-stop:nth-child(even) {
-    translate: 0 calc(var(--wave) * -0.8);
-  }
-
-  .course-stop .course-word,
-  .course-end .course-word {
-    display: inline-block;
-    font-size: min(30svh, 40vw);
-    white-space: nowrap;
-  }
-
-  .course-note {
-    position: absolute;
-    bottom: 100%;
-    left: 0.1em;
-    font-size: min(9svh, 13vw);
-    white-space: nowrap;
-  }
-
-  .course-slip {
-    flex: none;
-    width: min(78vw, 27rem);
-    min-height: min(26rem, 56svh);
-    margin-inline-start: clamp(2rem, 5vw, 5rem);
-  }
-
-  .course-slip:first-child {
-    margin-inline-start: clamp(9rem, 14vw, 14rem);
-  }
-
-  .course-end {
-    gap: clamp(2rem, 6svh, 4rem);
-    margin-inline-start: clamp(9rem, 28svh, 20rem);
-  }
-
-  /* All of it on one screen, because this is where the track stops. */
-  .course-end .course-word {
-    font-size: min(28svh, 16.5vw);
-  }
-}
-
-/* Tall screens have room for bigger waves. */
-@media (max-aspect-ratio: 3/4) and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 560px) {
-  .course-track {
-    --wave: 17svh;
-  }
-}
-
-@media (min-width: 640px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 560px) {
-  .course-track {
-    padding-inline-start: 2.5rem;
+@media (min-width: 1200px) and (min-aspect-ratio: 1/1) {
+  .lessons {
+    --word: min(6.4vw, 8rem);
   }
 }
 
