@@ -33,7 +33,7 @@ function Sheet({
 
   return (
     <li
-      className={`work-sheet ${theme} bg-background wide:grid-cols-[5fr_7fr] wide:gap-12 wide:py-0 wide:pr-0 grid gap-10 px-5 py-16 sm:px-10 sm:py-20`}
+      className={`sheet ${theme} bg-background wide:grid-cols-[5fr_7fr] wide:gap-12 wide:py-0 wide:pr-0 grid gap-10 px-5 py-16 sm:px-10 sm:py-20`}
     >
       <div className="wide:flex wide:flex-col wide:justify-between wide:gap-10 wide:pt-28 wide:pb-10 contents">
         <Correction {...fix} />
@@ -58,25 +58,15 @@ function Sheet({
           </a>
         </div>
       </div>
-      {/* One picture per layout; the hidden one is lazy, so it never loads. */}
-      <div className="wide:self-center wide:order-last">
-        <Image
-          src={`/work/${id}.webp`}
-          alt={fix.alt}
-          width={1800}
-          height={1125}
-          sizes="(min-width: 1200px) 58vw, 100vw"
-          className="hidden h-auto w-full sm:block"
-        />
-        <Image
-          src={`/work/${id}-phone.webp`}
-          alt={fix.alt}
-          width={780}
-          height={1560}
-          sizes="100vw"
-          className="aspect-[4/5] w-full object-cover object-top sm:hidden"
-        />
-      </div>
+      {/* The desktop view on phones too, edge to edge so it stays readable. */}
+      <Image
+        src={`/work/${id}.webp`}
+        alt={fix.alt}
+        width={1800}
+        height={1125}
+        sizes="(min-width: 1200px) 58vw, 100vw"
+        className="wide:order-last wide:mx-0 wide:w-full wide:max-w-full wide:self-center -mx-5 h-auto w-screen max-w-none sm:-mx-10"
+      />
     </li>
   );
 }
@@ -84,7 +74,7 @@ function Sheet({
 /**
  * The work, told like the hero: what was wrong, crossed out, and the fix by
  * hand. Sheets alternate Pen blue and white and slide over each
- * other (sizes in globals.css under "work").
+ * other (sizes in globals.css under "sheets").
  */
 export function HomeWork({ dict }: { dict: Dictionary }): ReactNode {
   const w = dict.home.proof;
@@ -112,7 +102,7 @@ export function HomeWork({ dict }: { dict: Dictionary }): ReactNode {
           <Sheet
             key={id}
             id={id}
-            theme={i % 2 ? "theme-white" : "theme-pen"}
+            theme={i % 2 ? "theme-paper" : "theme-pen"}
             dict={dict}
           />
         ))}

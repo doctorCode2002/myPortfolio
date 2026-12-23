@@ -5,7 +5,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 /**
  * A list of sheets that hold in place while the next one slides over them. A
  * sheet taller than the screen scrolls to its end first, so CSS needs each
- * sheet's height (`--sheet-h`, see "work" in globals.css). Without JavaScript
+ * sheet's height (`--sheet-h`, see "sheets" in globals.css). Without JavaScript
  * the sheets simply scroll.
  */
 export function SheetStack({ children }: { children: ReactNode }): ReactNode {

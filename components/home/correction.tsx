@@ -67,7 +67,7 @@ export function Correction({
           <path d={STRIKES[0]} fill="var(--strike)" />
         </svg>
       </del>{" "}
-      <ins className="font-hand mt-[0.2em] block origin-left -rotate-3 text-[1.35em] leading-[0.8] font-normal tracking-normal text-(--note) no-underline">
+      <ins className="font-hand text-mark mt-[0.2em] block origin-left -rotate-3 text-[1.35em] leading-[0.8] font-normal tracking-normal no-underline">
         <span ref={note} className="inline-block pr-[0.1em] whitespace-nowrap">
           {right}
         </span>

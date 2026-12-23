@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 import { getDictionary } from "./dictionaries";
 import { HomeHero } from "@/components/home/hero";
-import { ServicePillars } from "@/components/home/pillars";
+import { HomeServices } from "@/components/home/services";
 import { HomeTeasers } from "@/components/home/teasers";
 import { HomeTestimonials } from "@/components/home/testimonials";
 import { HomeWork } from "@/components/home/work";
@@ -31,7 +31,7 @@ export async function generateMetadata({
 }
 
 /**
- * Home, work-first: hero → work → four service pillars →
+ * Home, work-first: hero → work → services checklist →
  * AI workflow (swarm) → testimonials → About / Mentoring. The contact close
  * and footer come from the root layout.
  */
@@ -49,7 +49,7 @@ export default async function HomePage({
       <main id="main-content" className="flex flex-1 flex-col overflow-x-clip">
         <HomeHero dict={dict} />
         <HomeWork dict={dict} />
-        <ServicePillars locale={locale} dict={dict} />
+        <HomeServices dict={dict} />
         <HomeWorkflow dict={dict} />
         <HomeTestimonials dict={dict} />
         <HomeTeasers locale={locale} dict={dict} />

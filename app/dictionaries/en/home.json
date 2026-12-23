@@ -34,6 +34,16 @@
       }
     }
   },
+  "checklist": {
+    "title": "Tick what you need.",
+    "note": "I do all nine.",
+    "tickedOne": "1 service ticked",
+    "tickedMany": "{count} services ticked",
+    "send": "Email me this list",
+    "subject": "Project enquiry",
+    "greeting": "Hi Mohammed,\n\nI need:",
+    "closing": "About the project:"
+  },
   "marquee": {
     "label": "Services"
   },

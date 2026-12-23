@@ -54,6 +54,7 @@
   --color-ring: var(--ring);
   --color-pen: var(--pen);
   --color-ink: var(--ink);
+  --color-mark: var(--mark);
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
   --font-heading: var(--font-heading);
@@ -106,9 +107,8 @@ button:disabled,
 }
 
 /* ---------------------------------------------------------------- motion
-   Two switches turn motion off: the OS setting, and the site's own Motion
-   toggle (html[data-motion="off"], set before paint by the inline script in
-   the root layout). Components also read it via useMotionAllowed(). */
+   Motion is off when the device asks for reduced motion. The inline head script
+   mirrors that on html[data-motion]; components use useMotionAllowed(). */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -197,22 +197,36 @@ html[data-intro] {
    Sections move to the new identity one at a time: put the theme class on a
    section and every colour token inside it follows. */
 
-.theme-white,
+.theme-paper,
 .theme-pen {
   color: var(--foreground);
 }
 
-.theme-white {
+.theme-paper {
   color-scheme: light;
   --background: #fff;
   --foreground: var(--ink);
   --muted-foreground: #5b5e6e;
   --line: rgb(14 15 20 / 0.14);
   --strike: var(--pen);
-  --note: var(--pen);
+  --mark: var(--pen);
   --ember: var(--pen);
   --ember-foreground: #fff;
   --ring: var(--pen);
+}
+
+/* Pen blue is too dark to read on ink, so the marks get lighter. */
+html[data-theme="dark"] .theme-paper {
+  color-scheme: dark;
+  --background: var(--ink);
+  --foreground: #fff;
+  --muted-foreground: #a9acbd;
+  --line: rgb(255 255 255 / 0.2);
+  --strike: #6f73ff;
+  --mark: #8d90ff;
+  --ember: #8d90ff;
+  --ember-foreground: var(--ink);
+  --ring: #8d90ff;
 }
 
 .theme-pen {
@@ -222,7 +236,7 @@ html[data-intro] {
   --line: rgb(255 255 255 / 0.28);
   /* Blue marks vanish on blue: cross out in ink, answer in white. */
   --strike: var(--ink);
-  --note: #fff;
+  --mark: #fff;
   --ember: #fff;
   --ember-foreground: var(--pen);
   --ring: #fff;
@@ -234,7 +248,8 @@ html[data-intro] {
    the image; the robot is hung from there. */
 
 .hero {
-  --h: max(100svh, 54rem);
+  /* Words, text and robot stacked, all of which grow with the width. */
+  --h: max(100svh, calc(15.5rem + 162vw));
   --w: calc(100vw - 2.5rem);
   --r: min(80vw, calc(var(--h) * 0.42));
   --jaw: 0.99;
@@ -243,6 +258,13 @@ html[data-intro] {
 
 @media (min-width: 640px) {
   .hero {
+    --w: calc(100vw - 5rem);
+  }
+}
+
+@media (min-width: 768px) {
+  .hero {
+    --h: max(100svh, 54rem);
     --w: min(100vw - 5rem, 46rem);
     --r: min(80vw, calc(var(--h) * 0.37));
   }
@@ -268,15 +290,118 @@ html[data-intro] {
   aspect-ratio: 1000 / 760;
 }
 
-/* ---------------------------------------------------------------- work
-   Each sheet fills the screen, then holds while the next one slides over it.
+/* ---------------------------------------------------------------- sheets
+   Used by the work and the services. Each sheet fills the screen, then holds while the next one slides over it.
    A taller sheet holds once its end is on screen. --sheet-h is set by
    sheet-stack.tsx; the huge default means "never hold". */
 
-.work-sheet {
+.sheet {
   position: sticky;
   top: min(0px, calc(100svh - var(--sheet-h, 999rem)));
   min-height: 100svh;
+}
+
+/* ---------------------------------------------------------------- menu
+   data-state is set by site-menu.tsx. Opening: the circle grows, then the
+   lines rise one by one. Closing: everything goes back at once, faster. */
+
+.site-menu {
+  clip-path: circle(0 at var(--x, 100%) var(--y, 0));
+  transition: clip-path 0.42s cubic-bezier(0.5, 0, 0.3, 1);
+}
+
+.site-menu[data-state="open"] {
+  clip-path: circle(var(--d) at var(--x, 100%) var(--y, 0));
+  transition: clip-path 0.8s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.site-menu::backdrop {
+  background: none;
+}
+
+.menu-line {
+  transform: translateY(110%);
+  transition: transform 0.3s ease-in;
+}
+
+[data-state="open"] .menu-line {
+  transform: none;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.1, 1)
+    calc(0.22s + var(--i) * 0.055s);
+}
+
+.menu-foot {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 0.2s,
+    transform 0.3s;
+}
+
+[data-state="open"] .menu-foot {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s 0.55s,
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1) 0.55s;
+}
+
+.menu-icon > span {
+  transition: transform 0.3s;
+}
+
+[data-state="open"] .menu-icon > span {
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.1, 1) 0.2s;
+}
+
+[data-state="open"] .menu-icon > :first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+[data-state="open"] .menu-icon > :last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+/* The pen underlines the page you are on, and the one you point at. */
+.menu-stroke {
+  clip-path: inset(-50% 110% -50% -10%);
+  transition: clip-path 0.35s ease-in-out;
+}
+
+[data-state="open"] [aria-current] .menu-stroke {
+  clip-path: inset(-50% -10%);
+  transition-delay: 0.75s;
+}
+
+@media (hover: hover) {
+  .menu-line:hover .menu-stroke {
+    clip-path: inset(-50% -10%);
+  }
+}
+
+.menu-line:focus-visible .menu-stroke {
+  clip-path: inset(-50% -10%);
+}
+
+/* No waiting either: the delays would leave the menu empty for a moment. */
+@media (prefers-reduced-motion: reduce) {
+  .site-menu,
+  .site-menu * {
+    transition: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------- services
+   The pen tick, uncovered from left to right as the box is ticked. */
+
+.service-tick {
+  clip-path: inset(-30% 130% -30% -30%);
+  transition: clip-path 0.12s ease-out;
+}
+
+:checked + * > .service-tick {
+  clip-path: inset(-30%);
+  transition: clip-path 0.32s ease-in-out;
 }
 
 .hero-led {

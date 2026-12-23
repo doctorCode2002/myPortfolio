@@ -48,9 +48,8 @@ const REPLAY =
 export const HEAD_SCRIPT = `(function () {
   try {
     var html = document.documentElement;
-    var saved = localStorage.getItem("motion");
-    var motion = saved ? saved === "on" : !matchMedia("(prefers-reduced-motion: reduce)").matches;
-    html.dataset.motion = motion ? "on" : "off";
+    html.dataset.motion = matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on";
+    html.dataset.theme = localStorage.getItem("theme") === "dark" ? "dark" : "light";
     if (sessionStorage.getItem("${INTRO_SEEN_KEY}") && !${REPLAY}) return;
 
     var intro = (window.__intro = { app: false, drawn: false, onDrawn: null });

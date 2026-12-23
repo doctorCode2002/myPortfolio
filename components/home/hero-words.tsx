@@ -62,12 +62,12 @@ export function HeroWords({ label }: { label: string }): ReactNode {
             />
           </g>
         ))}
-        <g className="fill-pen">
+        <g fill="var(--strike)">
           {STRIKES.map((d, i) => (
             <path key={i} ref={(el) => void (strikes.current[i] = el)} d={d} />
           ))}
         </g>
-        <g transform={NOTE_AT} className="fill-pen">
+        <g transform={NOTE_AT} className="fill-mark">
           {NOTE.map((d, i) => (
             <path key={i} ref={(el) => void (letters.current[i] = el)} d={d} />
           ))}

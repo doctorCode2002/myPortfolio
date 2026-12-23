@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 
 import { CopyEmail } from "./copy-email";
 import { CurrentYear } from "./current-year";
-import { MotionToggle } from "./motion-toggle";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import {
   EMAIL,
@@ -105,7 +104,6 @@ export function SiteFooter({ studio }: { studio: Studio }): ReactNode {
           </nav>
           <div className="flex flex-wrap items-center gap-6 md:justify-end">
             <span>{studio.brand.location}</span>
-            <MotionToggle labels={studio.motion} />
           </div>
         </footer>
       </div>

@@ -16,13 +16,11 @@
     "cta": "Start a project",
     "menu": "Menu",
     "close": "Close",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "here": "you're here"
   },
-  "motion": {
-    "label": "Motion",
-    "on": "Motion on",
-    "off": "Motion off",
-    "toggle": "Turn animations on or off"
+  "theme": {
+    "dark": "Dark theme"
   },
   "loader": {
     "label": "Loading"
