@@ -28,6 +28,8 @@ const eslintConfig = defineConfig([
     // Vendored third-party components (React Bits, Componentry), kept close to
     // upstream — see components/vendor/README.md.
     "components/vendor/**",
+    // Local-only component pack (gitignored).
+    "annnimate-starter-pack/**",
   ]),
 ]);
 

@@ -1,11 +1,54 @@
 {
   "hero": {
-    "eyebrow": "Design, code & AI studio",
-    "headlineA": "Brands, products",
-    "headlineB": "and AI that works.",
-    "intro": "I design identities, cut videos, build web and mobile products, and wire AI into the work that slows your team down. One person end to end — no hand-offs between agencies.",
-    "ctaPrimary": "Start a project",
-    "ctaSecondary": "See the work"
+    "artLabel": "The words very good, crossed out and corrected by hand to excellent",
+    "era": ["NEW", "ERA"],
+    "headline": "Brands, products and AI that works.",
+    "intro": "I design identities, cut videos, build web and mobile products, and wire AI into the work that slows your team down. One person end to end — no hand-offs between agencies."
+  },
+  "proof": {
+    "title": "What was wrong, and how I fixed it.",
+    "fixes": {
+      "waco": {
+        "text": "Every update needs",
+        "wrong": "a developer.",
+        "right": "just their team!",
+        "alt": "The WACO home page: engineering and technology solutions for the future of industry"
+      },
+      "bilahodoud": {
+        "text": "Donors give to",
+        "wrong": "a promise.",
+        "right": "real projects!",
+        "alt": "The Bila Hodoud charity's home page in Arabic, with buttons to donate and to see its projects"
+      },
+      "teryaq": {
+        "text": "Studying medicine from",
+        "wrong": "everywhere.",
+        "right": "one place!",
+        "alt": "The Teryaq home page in Arabic, with a sample page of its study notes"
+      },
+      "khidmty": {
+        "text": "To book an electrician,",
+        "wrong": "sign up first.",
+        "right": "just book!",
+        "alt": "The Khidmty home page in Arabic, with an electrician at work"
+      },
+      "saleh": {
+        "text": "A portfolio should",
+        "wrong": "steal the show.",
+        "right": "show the work!",
+        "alt": "Saleh Abu Rayya's portfolio in Arabic, with a designer drawing at a desk"
+      }
+    }
+  },
+  "checklist": {
+    "title": "Tick what you need.",
+    "note": "I do all nine.",
+    "tickedOne": "1 service ticked",
+    "tickedMany": "{count} services ticked",
+    "send": "Email me this list",
+    "subject": "Project enquiry",
+    "greeting": "Hi Mohammed,\n\nI need:",
+    "closing": "About the project:"
   },
   "marquee": {
     "label": "Services"
@@ -27,20 +70,115 @@
   },
   "testimonials": {
     "eyebrow": "Kind words",
-    "title": "What clients say"
+    "title": "What clients say",
+    "fix": {
+      "text": "Take",
+      "wrong": "my word for it.",
+      "right": "theirs!"
+    },
+    "marks": {
+      "eyad": "perfectly",
+      "saleh": "exceeded expectations",
+      "ahmad": "always met",
+      "omar": "clean code"
+    },
+    "site": "See the site"
   },
   "about": {
-    "eyebrow": "About",
-    "title": "One person,",
-    "titleAccent": "the whole job.",
-    "body": "I'm Mohammed — a designer and full-stack developer who also teaches frontend. You talk to the person doing the work, from the first sketch to the last deploy.",
-    "cta": "More about me",
-    "portraitAlt": "Portrait of Mohammed Ashraf"
+    "circled": "One person,",
+    "title": "the whole job.",
+    "note": "that's me!",
+    "body": "I'm Mohammed, a designer and full-stack developer who also teaches frontend. You talk to the person doing the work, from the first sketch to the last deploy.",
+    "fix": {
+      "text": "I was meant to fix",
+      "wrong": "people.",
+      "right": "products!"
+    },
+    "story": [
+      "I studied medicine at the Islamic University of Gaza before switching to Computer Systems Engineering at Al-Azhar.",
+      "The habits carried over: read carefully, work from evidence, and don't guess when you can check."
+    ],
+    "chart": "Vital signs",
+    "cv": "Download my CV"
   },
   "mentoring": {
     "eyebrow": "Mentoring",
     "title": "I also teach what I build.",
     "body": "A 40-hour frontend program, one-to-one code reviews, and AI-assisted development workflows for students and junior developers.",
-    "cta": "See mentoring"
+    "cta": "See mentoring",
+    "lessons": [
+      {
+        "word": "HTML",
+        "note": "the bones"
+      },
+      {
+        "word": "CSS",
+        "note": "the looks"
+      },
+      {
+        "word": "JavaScript",
+        "note": "the moves"
+      },
+      {
+        "word": "React",
+        "note": "the parts"
+      },
+      {
+        "word": "Git",
+        "note": "the undo button"
+      },
+      {
+        "word": "AI",
+        "note": "the study buddy"
+      }
+    ],
+    "marks": {
+      "tasneemB": "easy to understand",
+      "tayma": "a real turning point",
+      "nourAldin": "in a practical way",
+      "saja": "simple and clear",
+      "nour": "easy to follow",
+      "shahd": "always supportive",
+      "tasneemM": "excellent experience"
+    },
+    "pile": "What students say",
+    "next": "Next student",
+    "turn": "Your turn.",
+    "ask": "Ask about mentoring",
+    "subject": "Frontend mentoring"
+  },
+  "todo": {
+    "wrong": "Your",
+    "rest": "to-do list.",
+    "right": "the robot's!",
+    "body": "A lead fills in your form at 2 a.m. By the time you wake up, it is answered and on your calendar.",
+    "tasks": [
+      {
+        "title": "Look up the lead",
+        "detail": "Company, size and budget."
+      },
+      {
+        "title": "Score the fit",
+        "detail": "An AI model checks it against your criteria."
+      },
+      {
+        "title": "Write the reply",
+        "detail": "Personal, in your tone of voice."
+      },
+      {
+        "title": "Update the CRM",
+        "detail": "Deal created, nothing copied by hand."
+      },
+      {
+        "title": "Offer a call",
+        "detail": "A free slot from your calendar."
+      },
+      {
+        "title": "Send the report",
+        "detail": "In Slack at 8:00."
+      }
+    ],
+    "done": "good morning!",
+    "note": "This is an example. I build each automation around the way you work, and measure it before and after."
   }
 }

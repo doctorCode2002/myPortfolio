@@ -2,14 +2,12 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import { getDictionary } from "./dictionaries";
+import { HomeAbout } from "@/components/home/about";
 import { HomeHero } from "@/components/home/hero";
-import { ServicesMarquee } from "@/components/home/marquee";
-import { ServicePillars } from "@/components/home/pillars";
-import { SelectedWork } from "@/components/home/selected-work";
-import { HomeTeasers } from "@/components/home/teasers";
-import { HomeTestimonials } from "@/components/home/testimonials";
-import { HomeWorkflow } from "@/components/home/workflow";
-import { SERVICE_IDS } from "@/lib/content/services";
+import { HomeServices } from "@/components/home/services";
+import { HomeMentoring } from "@/components/home/mentoring";
+import { HomeTodo } from "@/components/home/todo";
+import { HomeWork } from "@/components/home/work";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { createMetadata } from "@/lib/metadata";
 import { PageTransition } from "@/components/site/page-transition";
@@ -33,8 +31,8 @@ export async function generateMetadata({
 }
 
 /**
- * Home, work-first: hero → marquee → selected work → four service pillars →
- * AI workflow (swarm) → testimonials → About / Mentoring. The contact close
+ * Home, work-first: hero → work → services checklist →
+ * the robot's to-do list → About and client quotes → Mentoring. The contact close
  * and footer come from the root layout.
  */
 export default async function HomePage({
@@ -45,20 +43,16 @@ export default async function HomePage({
   const { lang } = await params;
   const locale: Locale = isLocale(lang) ? lang : "en";
   const dict = await getDictionary(locale);
-  const serviceTitles = SERVICE_IDS.map(
-    (id) => dict.studio.services.items[id].title
-  );
 
   return (
     <PageTransition>
       <main id="main-content" className="flex flex-1 flex-col overflow-x-clip">
-        <HomeHero locale={locale} dict={dict} />
-        <ServicesMarquee items={serviceTitles} />
-        <SelectedWork locale={locale} dict={dict} />
-        <ServicePillars locale={locale} dict={dict} />
-        <HomeWorkflow dict={dict} />
-        <HomeTestimonials dict={dict} />
-        <HomeTeasers locale={locale} dict={dict} />
+        <HomeHero dict={dict} />
+        <HomeWork dict={dict} />
+        <HomeServices dict={dict} />
+        <HomeTodo dict={dict} />
+        <HomeAbout dict={dict} />
+        <HomeMentoring dict={dict} />
       </main>
     </PageTransition>
   );

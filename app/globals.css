@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* The hero sits side by side on landscape screens and stacks on the rest. */
+@custom-variant wide (@media (min-width: 1200px) and (min-aspect-ratio: 1/1));
+
 /* ---------------------------------------------------------------------------
    Obsidian Studio — one dark theme.
    Near-black base, warm off-white type, a single ember accent.
@@ -10,8 +13,6 @@
   color-scheme: dark;
 
   --background: #0b0b0c;
-  --surface: #111112;
-  --surface-2: #1a1a1b;
   --foreground: #ede8e0;
   --muted-foreground: #8f8a82;
   --line: rgb(237 232 224 / 0.1);
@@ -19,32 +20,32 @@
   --ember-foreground: #0b0b0c;
   --ring: #ff5a1f;
 
-  --font-latin-sans:
-    var(--font-geist-sans), system-ui, -apple-system, sans-serif;
-  --font-latin-display: var(--font-instrument), ui-serif, Georgia, serif;
-  --font-latin-heading:
-    var(--font-inter-tight), var(--font-geist-sans), system-ui, sans-serif;
+  /* "Blue pen" identity. The loader uses it; the rest of the site follows. */
+  --pen: #2b2ff0;
+  --ink: #0e0f14;
+  --font-brand: var(--font-schibsted), system-ui, sans-serif;
 
-  --font-sans: var(--font-latin-sans);
-  --font-display: var(--font-latin-display);
-  --font-heading: var(--font-latin-heading);
+  --font-hand: var(--font-hand-latin), cursive;
+
+  --font-sans: var(--font-brand);
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
   --color-foreground: var(--foreground);
   --color-muted-foreground: var(--muted-foreground);
   --color-line: var(--line);
   --color-ember: var(--ember);
   --color-ember-foreground: var(--ember-foreground);
   --color-ring: var(--ring);
+  --color-pen: var(--pen);
+  --color-ink: var(--ink);
+  --color-mark: var(--mark);
   --font-sans: var(--font-sans);
-  --font-display: var(--font-display);
-  --font-heading: var(--font-heading);
   --font-mono: var(--font-mono);
+  --font-brand: var(--font-brand);
+  --font-hand: var(--font-hand);
 }
 
 html {
@@ -91,9 +92,8 @@ button:disabled,
 }
 
 /* ---------------------------------------------------------------- motion
-   Two switches turn motion off: the OS setting, and the site's own Motion
-   toggle (html[data-motion="off"], set before paint by the inline script in
-   the root layout). Components also read it via useMotionAllowed(). */
+   Motion is off when the device asks for reduced motion. The inline head script
+   mirrors that on html[data-motion]; components use useMotionAllowed(). */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -122,20 +122,1542 @@ html[data-motion="off"] *::after {
 
 .intro-loader {
   display: none;
+  /* Drawing progress and pen position, kept up to date by the head script. */
+  --intro-p: 0;
+  --intro-x: 356;
+  --intro-y: 672;
 }
 
 html[data-intro] .intro-loader {
-  display: flex;
+  display: block;
+}
+
+/* Drawn frame by frame. The motion-off rules above give everything a 0.01ms
+   transition, which would leave the mask a step behind and hide the logo. */
+html[data-motion] .intro-loader * {
+  transition: none !important;
+}
+
+.intro-logo {
+  transform: rotate(calc((1 - var(--intro-p)) * -5deg))
+    scale(calc(0.94 + 0.06 * var(--intro-p)));
+}
+
+.intro-pen {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: calc((1 - var(--intro-p)) * 1px);
+}
+
+.intro-spark {
+  transform: translate(calc(var(--intro-x) * 1px), calc(var(--intro-y) * 1px));
+}
+
+/* Breathes, so a slow download looks like waiting and not like a freeze. */
+.intro-spark circle {
+  animation: intro-breathe 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes intro-breathe {
+  from {
+    transform: scale(0.8);
+  }
+  to {
+    transform: scale(1.15);
+  }
+}
+
+.intro-barcode {
+  clip-path: inset(0 calc((1 - var(--intro-p)) * 100%) 0 0);
+}
+
+.intro-square {
+  opacity: clamp(0.18, (var(--intro-p) - var(--at)) * 1000 + 0.18, 1);
 }
 
 html[data-intro] {
   overflow: hidden;
 }
 
+/* ---------------------------------------------------------------- blue pen
+   Sections move to the new identity one at a time: put the theme class on a
+   section and every colour token inside it follows. */
+
+.theme-paper,
+.theme-pen {
+  color: var(--foreground);
+}
+
+.theme-paper {
+  color-scheme: light;
+  --background: #fff;
+  --foreground: var(--ink);
+  --muted-foreground: #5b5e6e;
+  --line: rgb(14 15 20 / 0.14);
+  --strike: var(--pen);
+  --mark: var(--pen);
+  --ember: var(--pen);
+  --ember-foreground: #fff;
+  --ring: var(--pen);
+}
+
+/* Pen blue is too dark to read on ink, so the marks get lighter. */
+html[data-theme="dark"] .theme-paper {
+  color-scheme: dark;
+  --background: var(--ink);
+  --foreground: #fff;
+  --muted-foreground: #a9acbd;
+  --line: rgb(255 255 255 / 0.2);
+  --strike: #6f73ff;
+  --mark: #8d90ff;
+  --ember: #8d90ff;
+  --ember-foreground: var(--ink);
+  --ring: #8d90ff;
+}
+
+.theme-pen {
+  --background: var(--pen);
+  --foreground: #fff;
+  --muted-foreground: rgb(255 255 255 / 0.8);
+  --line: rgb(255 255 255 / 0.28);
+  /* Blue marks vanish on blue: cross out in ink, answer in white. */
+  --strike: var(--ink);
+  --mark: #fff;
+  --ember: #fff;
+  --ember-foreground: var(--pen);
+  --ring: #fff;
+}
+
+/* In the dark theme the blue grounds are light, not paint: Pen blue glows out of
+   the ink, like the intro, so a section ends in the colour the next one starts
+   with. `glow-rise` comes up from below, `glow-band` fades at both ends. */
+html[data-theme="dark"] :is(.glow-rise, .glow-band, .glow-none) {
+  --background: var(--ink);
+  /* Ink cross-outs would vanish: a violet that shows on ink and on blue. */
+  --strike: #8d90ff;
+}
+
+html[data-theme="dark"] .glow-rise {
+  background-image:
+    radial-gradient(
+      130% 62% at 50% 112% in oklab,
+      #6d70ff,
+      var(--pen) 42%,
+      transparent
+    ),
+    linear-gradient(in oklab, var(--ink) 32%, #14166e);
+}
+
+html[data-theme="dark"] .glow-band {
+  background-image: linear-gradient(
+    in oklab,
+    var(--ink),
+    #14166e 22%,
+    var(--glow, var(--pen)) 50%,
+    #14166e 78%,
+    var(--ink)
+  );
+}
+
+/* ---------------------------------------------------------------- hero
+   Everything is sized from the section height (--h), the width of the words (--w)
+   and the robot's width (--r). The jaw is 1.054 robot widths below the top of
+   the image; the robot is hung from there. */
+
+.hero-track {
+  position: relative;
+}
+
+.hero {
+  position: relative;
+  /* Words, text and robot stacked, all of which grow with the width. */
+  --h: max(100svh, calc(15.5rem + 162vw));
+  --w: calc(100vw - 2.5rem);
+  --r: min(80vw, calc(var(--h) * 0.42));
+  --jaw: 0.99;
+  min-height: var(--h);
+}
+
+@media (min-width: 640px) {
+  .hero {
+    --w: calc(100vw - 5rem);
+  }
+}
+
+@media (min-width: 768px) {
+  .hero {
+    --h: max(100svh, 54rem);
+    --w: min(100vw - 5rem, 46rem);
+    --r: min(80vw, calc(var(--h) * 0.37));
+  }
+}
+
+/* Tablets held sideways: smaller words lift the text clear of the stroke. */
+@media (min-width: 768px) and (max-height: 60rem) {
+  .hero {
+    --w: min(100vw - 5rem, 40rem);
+  }
+}
+
+/* Phones held sideways: the words fill the first screen beside the robot, and
+   the text is a short scroll below them. */
+@media (max-width: 1199.98px) and (max-height: 640px) and (min-aspect-ratio: 1/1) {
+  .hero {
+    --h: calc(100svh + 13rem);
+    --w: min(52vw, calc((100svh - 7rem) * 1.316));
+    --r: min(40vw, calc(var(--h) * 0.62));
+    --jaw: 0.87;
+  }
+
+  .hero-intro {
+    max-width: min(21.5rem, calc(100vw - 4rem - var(--r)));
+  }
+
+  /* It would run through the text here. */
+  .hero-stroke {
+    display: none;
+  }
+}
+
+/* The same condition as the "wide" variant. */
+@media (min-width: 1200px) and (min-aspect-ratio: 1/1) {
+  .hero {
+    --h: max(100svh, 40rem);
+    --w: min(52vw, calc(var(--h) * 0.8));
+    --r: min(46vw, calc(var(--h) * 0.72));
+    --jaw: 0.87;
+  }
+}
+
+.hero-scene {
+  width: var(--r);
+  top: calc(var(--h) * var(--jaw) - var(--r) * 1.054);
+}
+
+.hero-words {
+  width: var(--w);
+  aspect-ratio: 1000 / 760;
+}
+
+/* The scroll through the hero. It holds while hero-era.tsx moves these from 0 to
+   1: --leave, the words go; --era, the new ones come; --into, into the visor;
+   --fill, the visor becomes the ground of the work. Only with motion on: the
+   head script sets data-motion, so without JavaScript nothing holds. */
+html[data-motion="on"] .hero-track::after {
+  content: "";
+  display: block;
+  height: 370svh;
+}
+
+/* The work rises inside the visor, instead of after an empty screen. */
+html[data-motion="on"] .hero-track {
+  margin-bottom: -90svh;
+}
+
+html[data-motion="on"] .hero {
+  position: sticky;
+  top: calc(100svh - var(--h));
+}
+
+.hero-words,
+.hero-intro {
+  opacity: calc(1 - var(--leave, 0));
+  transform: translateX(calc(var(--leave, 0) * -12vw));
+}
+
+.hero-stroke {
+  opacity: calc(1 - var(--leave, 0) * 1.6);
+}
+
+.hero[data-moving] .hero-robot {
+  visibility: hidden;
+}
+
+.hero-glow,
+.hero-era,
+.hero-turn,
+.hero-fill {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-glow {
+  top: auto;
+  height: 100svh;
+  opacity: var(--era, 0);
+}
+
+.hero-turn {
+  width: 100%;
+  height: 100%;
+}
+
+/* Beside the robot on wide screens, above its head on phones. */
+.hero-era {
+  top: auto;
+  display: flex;
+  height: 100svh;
+  flex-direction: column;
+  padding: max(4.5rem, 42svh - 1.6em) 1.25rem 0;
+  color: var(--mark);
+  font-size: min(37vw, 22svh);
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  opacity: var(--era, 0);
+}
+
+html[data-theme="dark"] .hero-era {
+  color: #fff;
+}
+
+.hero-era span {
+  --side: -1;
+  transform: translateX(
+      calc(((1 - var(--era, 0)) * 40% + var(--into, 0) * 60%) * var(--side))
+    )
+    scale(calc(1 + var(--into, 0) * 0.5));
+}
+
+.hero-era span:last-child {
+  --side: 1;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .hero-era {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    font-size: 17.4vw;
+  }
+}
+
+.hero-fill {
+  z-index: 2;
+  background: var(--pen);
+  opacity: var(--fill, 0);
+}
+
+html[data-theme="dark"] .hero-fill {
+  background: var(--ink);
+}
+
+/* ---------------------------------------------------------------- work
+   A row to swipe. Wide screens get the shelf below it: every project's words
+   share one place, and work-shelf.tsx says which column is the open one. */
+
+.shelf {
+  --side: 1.25rem;
+  --slide: min(82vw, 44rem, 100svh);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--slide);
+  grid-template-rows: repeat(3, auto);
+  gap: 1.5rem 1.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--side);
+  padding: 2.5rem var(--side) 6rem;
+  /* Room for the last project to stop where the others do. */
+  padding-inline-end: calc(100% - var(--slide) - var(--side));
+  scrollbar-width: none;
+}
+
+.case {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  scroll-snap-align: start;
+}
+
+.case-panel {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  align-self: start;
+}
+
+.case-image {
+  width: 100%;
+  height: auto;
+}
+
+.case-tint {
+  position: absolute;
+  inset: 0;
+  background: rgb(43 47 240 / 0.86);
+  transition: opacity 0.45s;
+}
+
+[data-on] .case-tint {
+  opacity: 0;
+}
+
+.case-name {
+  display: none;
+}
+
+.case-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+@media (scripting: none) {
+  .case-tint {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .shelf {
+    --side: 2.5rem;
+  }
+}
+
+@media (min-width: 1200px) and (min-aspect-ratio: 1/1) and (scripting: enabled) {
+  .shelf {
+    --height: min(56svh, 36vw);
+    --open: calc(var(--height) * 1.6);
+    --closed: calc((100% - var(--open) - 2rem) / 4);
+    grid-auto-flow: row;
+    grid-template-columns: var(--columns);
+    grid-template-rows: auto var(--height) auto;
+    gap: 2rem 0.5rem;
+    overflow: visible;
+    padding: 3.5rem var(--side) 9rem;
+    transition: grid-template-columns 0.75s cubic-bezier(0.2, 0.7, 0.1, 1);
+  }
+
+  .case {
+    display: contents;
+  }
+
+  .case-words,
+  .case-text {
+    grid-column: 1 / -1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+  }
+
+  .case-words {
+    grid-row: 1;
+  }
+
+  .case-text {
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 34rem) auto;
+    justify-content: start;
+    align-items: baseline;
+    gap: 2rem;
+  }
+
+  [data-on] :is(.case-words, .case-text) {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.25s 0.12s;
+  }
+
+  .case-panel {
+    grid-row: 2;
+    grid-column: var(--column);
+    align-self: stretch;
+  }
+
+  /* As wide as the open panel, so opening uncovers it instead of stretching. */
+  .case-image {
+    position: absolute;
+    left: 50%;
+    width: var(--open);
+    max-width: none;
+    height: 100%;
+    translate: -50%;
+  }
+
+  .case-name {
+    display: block;
+    position: absolute;
+    bottom: 1.25rem;
+    left: 50%;
+    translate: -50%;
+    color: #fff;
+    font-size: clamp(1.75rem, 2.6vw, 3.25rem);
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+  }
+
+  /* The pen marks wait until their project opens. */
+  .case-words [data-mark] {
+    clip-path: inset(-20% 110% -20% -10%);
+  }
+
+  [data-on] .case-words [data-mark] {
+    clip-path: inset(-20% -10% -20% -10%);
+    transition: clip-path 0.4s ease-in-out 0.3s;
+  }
+
+  [data-on] .case-words ins [data-mark] {
+    transition-duration: 0.6s;
+    transition-delay: 0.65s;
+  }
+}
+
+/* ---------------------------------------------------------------- to-do
+   The stage holds while the page scrolls through .todo's extra height, and
+   todo-stage.tsx moves the robot's hand with it. Without scripts, with reduced
+   motion or on a very short screen there is no extra height: just the list,
+   already crossed out. */
+
+.todo-hand {
+  display: none;
+  /* Big enough that the arm always runs off the bottom of the screen. */
+  width: min(136vw, 80svh, 54rem);
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+  /* A box, not padding: sticky only holds inside the content. */
+  .todo::after {
+    content: "";
+    display: block;
+    height: 320svh;
+  }
+
+  .todo-stage {
+    position: sticky;
+    top: min(0px, calc(100svh - var(--sheet-h, 999rem)));
+  }
+
+  .todo-hand {
+    display: block;
+  }
+}
+
+/* ---------------------------------------------------------------- about
+   The heartbeat runs from edge to edge; small screens see its middle. */
+
+.pulse {
+  display: block;
+  width: 100vw;
+  max-width: none;
+  height: clamp(8.5rem, 16.7vw, 24rem);
+  margin: 2.5rem 0 3rem calc(50% - 50vw);
+  overflow: visible;
+}
+
+/* Facts on paper, filled in by hand. */
+.chart {
+  max-width: 34rem;
+  padding: 1.75rem;
+  rotate: 1.2deg;
+}
+
+@media (min-width: 640px) {
+  .chart {
+    padding: 2.25rem;
+  }
+}
+
+/* ---------------------------------------------------------------- voices
+   One quote after the other. With JavaScript they share one place, as tall as
+   the longest, and the names below pick which one shows. */
+
+.voices {
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+}
+
+.voices-quotes {
+  display: grid;
+  gap: 4rem;
+}
+
+.voice-by {
+  margin-top: 1.25rem;
+}
+
+.voice-name {
+  display: block;
+}
+
+.voices-names {
+  display: none;
+}
+
+@media (scripting: enabled) {
+  .voices-quotes {
+    gap: 0;
+  }
+
+  .voice {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .voice[data-on] {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.35s ease-out;
+  }
+
+  .voice:not([data-on]) [data-mark] {
+    clip-path: inset(-20% 110% -20% -10%);
+  }
+
+  .voice[data-on] [data-mark] {
+    clip-path: inset(-20% -10% -20% -10%);
+    transition: clip-path 0.5s ease-in-out 0.35s;
+  }
+
+  /* The picked name already says it. */
+  .voice-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .voice-by {
+    min-height: 2.125rem;
+  }
+
+  .voices-names {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .voice-pick {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding-top: 1rem;
+    border-top: 2px solid var(--line);
+    cursor: pointer;
+    text-align: start;
+    background: linear-gradient(var(--mark) 0 0) no-repeat 0 0 / 0 4px;
+    transition: background-size 0.4s ease-in-out;
+  }
+
+  .voice-pick[aria-pressed="true"] {
+    border-color: transparent;
+    background-size: 100% 4px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .voices-names {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+/* ---------------------------------------------------------------- course
+   Mentoring. The words show their logo and note at rest; with motion on,
+   course.tsx sets data-live and only the word in use (data-on) keeps them. */
+
+.lessons {
+  --word: min(10.5vw, 7rem);
+}
+
+.lesson {
+  display: flex;
+  align-items: baseline;
+  width: 100%;
+  cursor: pointer;
+  font-size: var(--word);
+  line-height: 1.1;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.lesson-logo {
+  flex: none;
+  align-self: center;
+  width: 0.74em;
+  height: 0.74em;
+  margin-inline-end: 0.16em;
+  object-fit: contain;
+}
+
+.lesson-word {
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.lesson-note {
+  margin-inline-start: 0.3em;
+  padding-inline-end: 0.1em;
+  color: var(--mark);
+  font-family: var(--font-hand);
+  font-size: 0.56em;
+  line-height: 0.9;
+  rotate: -3deg;
+}
+
+[data-live] {
+  .lesson-logo {
+    transform: scale(0) rotate(-50deg);
+    transition: transform 0.2s ease-in;
+  }
+
+  .lesson-word {
+    transform: translateX(-0.9em);
+    color: var(--muted-foreground);
+    transition:
+      transform 0.45s cubic-bezier(0.2, 0.7, 0.1, 1),
+      color 0.2s;
+  }
+
+  .lesson-note {
+    clip-path: inset(-20% 110% -20% -10%);
+    transition: clip-path 0.15s;
+  }
+
+  [data-on] .lesson-logo {
+    transform: none;
+    transition: transform 0.6s cubic-bezier(0.3, 2.1, 0.45, 1) 0.08s;
+  }
+
+  [data-on] .lesson-word {
+    transform: none;
+    color: var(--foreground);
+  }
+
+  [data-on] .lesson-note {
+    clip-path: inset(-20% -10% -20% -10%);
+    transition: clip-path 0.5s ease-in-out 0.25s;
+  }
+}
+
+.pile {
+  /* The page's colour, read here because the slips have their own. */
+  --edge: var(--background);
+  width: min(100%, 27rem);
+  margin-inline: auto;
+}
+
+/* As tall as the longest review needs. The top card shows the focus outline. */
+.pile .pile-cards {
+  height: 27rem;
+  outline: none;
+}
+
+.pile-slip {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 100%;
+  padding: 1.75rem;
+  border: 3px solid var(--edge);
+}
+
+.pile-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 2.5rem;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Nothing can move the pile, so it is a column. */
+@media (scripting: none) {
+  .pile .pile-cards {
+    height: auto;
+  }
+
+  .pile-cards * {
+    position: static !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .pile-slip {
+    margin-bottom: 1.5rem;
+  }
+
+  .pile-foot {
+    display: none;
+  }
+}
+
+/* The chrome line runs under the words from edge to edge, and its loop stands
+   beside them, as tall as the letters. */
+.course-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block: clamp(6rem, 12vw, 11rem);
+}
+
+.course-turn {
+  font-size: min(14.5vw, 17rem);
+  line-height: 0.92;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.course-stroke {
+  --bleed: 1.25rem;
+  width: calc(100% + 2 * var(--bleed));
+  max-width: none;
+  margin: -14vw calc(var(--bleed) * -1) clamp(2rem, 4vw, 4rem);
+  filter: drop-shadow(0 0.5vw 0.5vw rgb(43 47 240 / 0.25));
+  pointer-events: none;
+}
+
+/* While it is drawn, only where the pen has been. */
+.course-stroke[data-drawing] image {
+  mask: var(--mask);
+}
+
+@media (min-width: 640px) {
+  .course-stroke {
+    --bleed: 2.5rem;
+  }
+}
+
+@media (min-width: 1200px) and (min-aspect-ratio: 1/1) {
+  .lessons {
+    --word: min(6.4vw, 8rem);
+  }
+}
+
+/* ---------------------------------------------------------------- menu
+   data-state is set by site-menu.tsx. Opening: the circle grows, then the
+   lines rise one by one. Closing: everything goes back at once, faster. */
+
+.site-menu {
+  clip-path: circle(0 at var(--x, 100%) var(--y, 0));
+  transition: clip-path 0.42s cubic-bezier(0.5, 0, 0.3, 1);
+}
+
+.site-menu[data-state="open"] {
+  clip-path: circle(var(--d) at var(--x, 100%) var(--y, 0));
+  transition: clip-path 0.8s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.site-menu::backdrop {
+  background: none;
+}
+
+.menu-line {
+  transform: translateY(110%);
+  transition: transform 0.3s ease-in;
+}
+
+[data-state="open"] .menu-line {
+  transform: none;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.1, 1)
+    calc(0.22s + var(--i) * 0.055s);
+}
+
+.menu-foot {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 0.2s,
+    transform 0.3s;
+}
+
+[data-state="open"] .menu-foot {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s 0.55s,
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1) 0.55s;
+}
+
+.menu-icon > span {
+  transition: transform 0.3s;
+}
+
+[data-state="open"] .menu-icon > span {
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.1, 1) 0.2s;
+}
+
+[data-state="open"] .menu-icon > :first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+[data-state="open"] .menu-icon > :last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+/* The pen underlines the page you are on, and the one you point at. */
+.menu-stroke {
+  clip-path: inset(-50% 110% -50% -10%);
+  transition: clip-path 0.35s ease-in-out;
+}
+
+[data-state="open"] [aria-current] .menu-stroke {
+  clip-path: inset(-50% -10%);
+  transition-delay: 0.75s;
+}
+
+@media (hover: hover) {
+  .menu-line:hover .menu-stroke {
+    clip-path: inset(-50% -10%);
+  }
+}
+
+.menu-line:focus-visible .menu-stroke {
+  clip-path: inset(-50% -10%);
+}
+
+/* No waiting either: the delays would leave the menu empty for a moment. */
+@media (prefers-reduced-motion: reduce) {
+  .site-menu,
+  .site-menu * {
+    transition: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------- site bar
+   Three blocks that carry their own ground, so the page shows between them.
+   data-lifted: the page has moved under them. data-folded: scrolling down. */
+
+.site-bar {
+  position: fixed;
+  z-index: 90;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  height: 4rem;
+  /* The blocks' own padding and border make up the page margin. */
+  padding-inline: calc(1.25rem - 5px);
+  pointer-events: none;
+}
+
+.bar-block {
+  justify-self: start;
+  padding: 0.25rem;
+  border: 1px solid transparent;
+  background: var(--background);
+  pointer-events: auto;
+  transition:
+    border-color 0.3s,
+    opacity 0.3s,
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.site-bar[data-lifted] .bar-block {
+  border-color: var(--line);
+}
+
+/* The menu opens from inside the bar. */
+.site-menu {
+  pointer-events: auto;
+}
+
+.bar-end {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+}
+
+.site-bar .bar-links,
+.bar-cta {
+  display: none;
+}
+
+.bar-fold {
+  display: grid;
+  grid-template-columns: 1fr;
+  transition:
+    grid-template-columns 0.5s cubic-bezier(0.2, 0.7, 0.1, 1),
+    opacity 0.3s;
+}
+
+.bar-fold > * {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.site-bar[data-folded]:not(:has(.bar-block:hover, :focus-visible)) {
+  .bar-fold:not(:has([aria-current])) {
+    grid-template-columns: 0fr;
+    opacity: 0;
+  }
+
+  .bar-logo,
+  .bar-links:not(:has([aria-current])) {
+    opacity: 0;
+    transform: translateY(-150%);
+  }
+}
+
+.bar-link {
+  position: relative;
+  display: block;
+  padding: 0.6875rem 1.25rem;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.bar-link[aria-current] {
+  color: var(--mark);
+}
+
+.bar-word {
+  position: relative;
+}
+
+/* Inside, because folding clips what sticks out. */
+.bar-fold :focus-visible {
+  outline-offset: -3px;
+}
+
+.bar-stroke {
+  position: absolute;
+  bottom: -0.4em;
+  left: 0;
+  width: 100%;
+  height: 0.28em;
+  color: var(--mark);
+  clip-path: inset(-50% 100% -50% 0);
+  transition: clip-path 0.25s ease-in-out;
+}
+
+@media (hover: hover) {
+  .bar-link:not([aria-current]):hover .bar-stroke {
+    clip-path: inset(-50% 0);
+  }
+}
+
+.bar-cta {
+  position: relative;
+  margin-left: 0.25rem;
+  padding: 0.6875rem 1.25rem;
+  background: var(--pen);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.bar-cta:hover {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+/* In the contact section it is a place like the others: circled, not a button. */
+.bar-cta[aria-current] {
+  background: none;
+  color: var(--mark);
+}
+
+/* The pen lifts off the last place, then goes round the new one. */
+.pen-circle {
+  position: absolute;
+  inset: 0.125rem 0.375rem;
+  width: calc(100% - 0.75rem);
+  height: calc(100% - 0.25rem);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.bar-fold:nth-child(even) .pen-circle {
+  transform: rotate(180deg);
+}
+
+.pen-circle path {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1.1;
+  stroke-dashoffset: 1.1;
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    stroke-dashoffset 0s 0.2s;
+}
+
+[aria-current] > .pen-circle path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    opacity 0.05s 0.15s,
+    stroke-dashoffset 0.6s cubic-bezier(0.5, 0, 0.3, 1) 0.15s;
+}
+
+.menu-place {
+  animation: menu-place 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+@keyframes menu-place {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+}
+
+@media (min-width: 640px) {
+  .site-bar {
+    height: 4.5rem;
+    padding-inline: calc(2.5rem - 5px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-bar {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .site-bar .bar-links,
+  .bar-cta {
+    display: block;
+  }
+
+  .site-bar[data-folded]:not(:has(.bar-block:hover, :focus-visible))
+    .bar-end:not(:has(> [aria-current])) {
+    opacity: 0;
+    transform: translateY(-150%);
+  }
+}
+
+/* ---------------------------------------------------------------- services
+   The list and a blue wall with one robot at a time. The wall stays at the top
+   while the list goes under it; on wide screens it stands beside the list. */
+
+.services-title {
+  padding: 5rem 1.25rem 2.5rem;
+}
+
+.services-list {
+  padding: 2.5rem 1.25rem 6rem;
+}
+
+.services-group {
+  display: grid;
+  gap: 1rem;
+}
+
+.services-group + .services-group {
+  margin-top: 2.5rem;
+}
+
+.service-stage {
+  position: relative;
+  z-index: 10;
+  container-type: inline-size;
+  height: clamp(13rem, 32svh, 22rem);
+  overflow: clip;
+}
+
+.service-name {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  font-size: 8.4cqi;
+  line-height: 0.95;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  opacity: 0;
+  translate: 0 0.35em;
+  transition:
+    opacity 0.15s,
+    translate 0s 0.15s;
+}
+
+.service-name[data-on] {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.3s 0.2s,
+    translate 0.5s 0.2s cubic-bezier(0.16, 0.8, 0.2, 1);
+}
+
+.service-body {
+  display: none;
+}
+
+/* Each robot is cut off by the foot of the wall, and waits below it. */
+.service-robot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  translate: 0 105%;
+  transition: translate 0.3s cubic-bezier(0.6, 0, 0.9, 0.4);
+}
+
+.service-robot[data-on] {
+  translate: 0 0;
+  transition: translate 0.75s 0.2s cubic-bezier(0.16, 0.8, 0.2, 1);
+}
+
+/* Short enough to stay clear of the menu button. */
+.service-robot-identity {
+  right: 1rem;
+  width: min(42cqi, 20svh);
+}
+
+.service-robot-logo,
+.service-robot-aiDesign {
+  right: 1rem;
+  width: min(44cqi, 17svh);
+}
+
+.service-robot-animation {
+  right: 1rem;
+  width: min(48cqi, 19svh);
+}
+
+.service-robot-uiux,
+.service-robot-web {
+  right: 1rem;
+  width: min(48cqi, 20svh);
+}
+
+.service-robot-video {
+  width: min(44cqi, 16.5svh);
+}
+
+.service-robot-mobile {
+  width: min(48cqi, 40svh);
+}
+
+.service-robot-aiWorkflows {
+  right: 1rem;
+  width: min(42cqi, 16svh);
+}
+
+@media (min-height: 560px) {
+  .service-stage {
+    position: sticky;
+    top: 0;
+  }
+}
+
+@media (min-width: 640px) {
+  .services-title {
+    padding: 7rem 2.5rem 3rem;
+  }
+
+  .services-list {
+    padding: 3rem 2.5rem 6rem;
+  }
+
+  .services-group {
+    grid-template-columns: 13rem 1fr;
+    gap: 2rem;
+  }
+
+  .service-name {
+    bottom: 2rem;
+    left: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
+  .services {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .services-list {
+    grid-column: 1;
+    padding-top: 1rem;
+  }
+
+  .services-group {
+    grid-template-columns: clamp(9rem, 14vw, 15rem) 1fr;
+  }
+
+  .services-group + .services-group {
+    margin-top: 1.75rem;
+  }
+
+  .service-stage {
+    position: sticky;
+    top: 0;
+    grid-column: 2;
+    grid-row: 1 / 3;
+    height: 100svh;
+  }
+
+  /* Clear of the menu. */
+  .service-name {
+    top: 6rem;
+    bottom: auto;
+    left: 6cqi;
+    font-size: min(15cqi, 15svh);
+  }
+
+  .service-body {
+    display: block;
+    position: absolute;
+    top: calc(6rem + min(15cqi, 15svh) + 1rem);
+    left: 6cqi;
+    max-width: min(26rem, 84cqi);
+    font-size: clamp(1.0625rem, 1.35vw, 1.5rem);
+    line-height: 1.35;
+    font-weight: 500;
+    animation: service-body 0.35s 0.1s ease-out backwards;
+  }
+
+  .service-robot-identity {
+    right: 8cqi;
+    width: min(76cqi, 48svh);
+  }
+
+  .service-robot-logo {
+    right: 8cqi;
+    width: min(74cqi, 43svh);
+  }
+
+  .service-robot-aiDesign {
+    right: 8cqi;
+    width: min(78cqi, 47svh);
+  }
+
+  .service-robot-animation {
+    right: 6cqi;
+    width: min(84cqi, 50svh);
+  }
+
+  .service-robot-uiux,
+  .service-robot-web {
+    right: 6cqi;
+    width: min(84cqi, 52svh);
+  }
+
+  .service-robot-video {
+    width: min(84cqi, 42svh);
+  }
+
+  .service-robot-mobile {
+    width: min(94cqi, 76svh);
+  }
+
+  .service-robot-aiWorkflows {
+    right: 6cqi;
+    width: min(76cqi, 42svh);
+  }
+}
+
+@keyframes service-body {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The pen tick, uncovered from left to right as the box is ticked. */
+.service-tick {
+  clip-path: inset(-30% 130% -30% -30%);
+  transition: clip-path 0.12s ease-out;
+}
+
+:checked + * > .service-tick {
+  clip-path: inset(-30%);
+  transition: clip-path 0.32s ease-in-out;
+}
+
+/* One soft flash from the lens, once the robot has come up. */
+.service-flash {
+  position: absolute;
+  top: 25%;
+  left: 3%;
+  width: 90%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  opacity: 0;
+  background: radial-gradient(
+    closest-side,
+    #fff,
+    rgb(255 255 255 / 0.35) 22%,
+    transparent
+  );
+}
+
+[data-on] > .service-flash {
+  animation: service-flash 0.7s 0.95s ease-out;
+}
+
+@keyframes service-flash {
+  12% {
+    opacity: 1;
+  }
+}
+
+.hero-led {
+  animation: hero-led 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes hero-led {
+  from {
+    opacity: 0.15;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+
+/* ---------------------------------------------------------------- contact
+   The hands, the letter with blanks, and the address across the page. */
+
+.hands {
+  display: block;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  height: clamp(13rem, 30vw, 44rem);
+}
+
+.letter {
+  rotate: 1deg;
+  transition: rotate 0.4s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.letter:focus-within {
+  rotate: 0deg;
+}
+
+.blank {
+  display: block;
+  margin-top: 0.7em;
+}
+
+/* The hidden copy of the answer gives the field its size. */
+.blank-line {
+  display: inline-grid;
+  max-width: 100%;
+  vertical-align: baseline;
+  color: var(--mark);
+  font-size: 1.3em;
+  line-height: 1;
+  border-bottom: 3px solid var(--mark);
+}
+
+.blank-line::after {
+  content: attr(data-value);
+  visibility: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.blank-line > *,
+.blank-line::after {
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding: 0.12em 0.15em 0;
+}
+
+.blank-line > * {
+  width: 100%;
+  overflow: hidden;
+  resize: none;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  outline: none;
+}
+
+.blank-line ::placeholder {
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+
+.blank-line:focus-within {
+  background: color-mix(in srgb, var(--mark) 12%, transparent);
+  box-shadow: 0 3px 0 var(--mark);
+}
+
+.stamp {
+  position: absolute;
+  top: 1.25rem;
+  inset-inline-end: 1.25rem;
+  width: clamp(3rem, 8vw, 7rem);
+}
+
+.stamp-paper {
+  --hole: clamp(0.5rem, 1vw, 0.875rem);
+  padding: 22% 10%;
+  rotate: 3deg;
+  /* Perforated: half circles bitten out of every side. */
+  mask:
+    radial-gradient(circle, #0000 32%, #000 34%) calc(var(--hole) / -2)
+      calc(var(--hole) / -2) / var(--hole) var(--hole) round,
+    linear-gradient(#000 0 0) center / calc(100% - var(--hole))
+      calc(100% - var(--hole)) no-repeat;
+}
+
+.postmark {
+  position: absolute;
+  top: 45%;
+  inset-inline-end: 35%;
+  width: 190%;
+  max-width: none;
+  rotate: -12deg;
+  opacity: 0;
+}
+
+.stamp[data-sent] .postmark {
+  opacity: 0.85;
+  animation: postmark 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes postmark {
+  from {
+    opacity: 0;
+    scale: 1.7;
+  }
+}
+
+.contact-email {
+  container-type: inline-size;
+}
+
+/* Sized so the address runs from one margin to the other. */
+.contact-address {
+  display: block;
+  width: max-content;
+  font-size: 5.7cqi;
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  text-decoration: underline transparent 0.06em;
+  text-underline-offset: 0.12em;
+  transition: text-decoration-color 0.25s;
+}
+
+.contact-address:hover {
+  text-decoration-color: currentcolor;
+}
+
+/* The letter needs scripts to write itself; the address is right below it. */
+@media (scripting: none) {
+  .hands,
+  .letter {
+    display: none;
+  }
+}
+
 /* ---------------------------------------------------------------- misc */
 
 .skip-to-content {
-  position: absolute;
+  position: fixed;
   inset-inline-start: -9999px;
   top: 1rem;
   z-index: 10000;
@@ -189,6 +1711,42 @@ html[data-intro] {
     filter: blur(6px);
     transform: translateY(28px);
   }
+}
+
+/* Theme change (lib/ink-drop.ts): the whole page is one picture, so the header
+   is not kept apart, and the ink lies on top. */
+html[data-ink] * {
+  view-transition-name: none !important;
+}
+
+html[data-ink] .ink-sheet {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: #2b2ff0;
+  view-transition-name: theme-ink !important;
+}
+
+html[data-ink] .ink-sheet[data-on="pen"] {
+  background: #fff;
+}
+
+html[data-ink][data-theme="dark"] .ink-sheet[data-on="pen"] {
+  background: #0e0f14;
+}
+
+html[data-ink]::view-transition {
+  pointer-events: none;
+}
+
+html[data-ink]::view-transition-group(theme-ink),
+html[data-ink]::view-transition-new(theme-ink) {
+  animation: none;
+}
+
+html[data-ink]::view-transition-old(root),
+html[data-ink]::view-transition-new(root) {
+  mix-blend-mode: normal;
 }
 
 html[data-motion="off"]::view-transition-group(*),
@@ -250,12 +1808,4 @@ html {
   ::-webkit-scrollbar-corner {
     background: transparent;
   }
-}
-
-/* Hidden-scrollbar utility for horizontal rails (chips, marquees). */
-.no-scrollbar {
-  scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
 }

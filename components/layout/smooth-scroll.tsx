@@ -17,7 +17,8 @@ const LENIS_OPTIONS = {
   smoothWheel: true,
   // Touch keeps the platform's native scrolling.
   syncTouch: false,
-  anchors: { offset: -90 },
+  // Sections carry their own space on top, so links land right on their edge.
+  anchors: true,
 };
 
 /**
@@ -61,6 +62,26 @@ export function SmoothScroll({ children }: { children: ReactNode }): ReactNode {
     if (window.location.hash) return;
     lenisRef.current?.scrollTo(0, { immediate: true });
   }, [pathname]);
+
+  // A link straight to a section: the page above it still grows while it loads,
+  // so stay on the section until the visitor moves.
+  useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (!target) return;
+    const stop = new AbortController();
+    const sizes = new ResizeObserver(() =>
+      target.scrollIntoView({ behavior: "instant" })
+    );
+    sizes.observe(document.body);
+    stop.signal.addEventListener("abort", () => sizes.disconnect());
+    for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+      window.addEventListener(type, () => stop.abort(), {
+        passive: true,
+        signal: stop.signal,
+      });
+    }
+    return () => stop.abort();
+  }, []);
 
   return <>{children}</>;
 }

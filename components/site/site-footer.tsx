@@ -1,112 +1,119 @@
 import type { ReactNode } from "react";
 
-import { CopyEmail } from "./copy-email";
-import { MotionToggle } from "./motion-toggle";
+import { Barcode } from "./barcode";
+import { ContactLetter } from "./contact-letter";
+import { CopyButton } from "./copy-button";
+import { CurrentYear } from "./current-year";
+import { ReachingHands } from "./reaching-hands";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
+import { Correction } from "@/components/home/correction";
 import {
+  CONTACT_LINKS,
   EMAIL,
-  SOCIALS,
   WHATSAPP_NUMBER,
   whatsappHref,
 } from "@/lib/content/contact";
 
 type Studio = Dictionary["studio"];
 
+const LINK =
+  "inline-block py-2 text-[16px] font-medium underline decoration-2 underline-offset-[6px] hover:no-underline";
+
 /**
- * The contact close and footer, on every page. Social links open in a new tab
- * (and say so to screen readers); WhatsApp appears once a number is configured.
+ * Contact and footer, on every page. Social links open in a new tab (and say so
+ * to screen readers); WhatsApp shows while a number is configured.
  */
 export function SiteFooter({ studio }: { studio: Studio }): ReactNode {
   const c = studio.contact;
   const year = new Date().getFullYear();
 
+  // Each section is its own layer (81), under the header (90).
   return (
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="border-line relative overflow-hidden border-t px-5 pt-24 sm:px-10 sm:pt-32"
+      className="theme-pen glow-rise font-brand bg-background relative z-[81] overflow-x-clip px-5 pt-16 pb-8 sm:px-10 sm:pt-24"
     >
-      <div
-        className="pointer-events-none absolute -bottom-1/2 left-1/2 h-[90%] w-[120%] -translate-x-1/2 rounded-[100%] opacity-50 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(closest-side, var(--ember), transparent)",
-        }}
-        aria-hidden="true"
-      />
-      <div className="relative mx-auto max-w-[1440px]">
-        <p className="text-muted-foreground font-mono text-[11px] tracking-[0.22em] uppercase">
-          {c.eyebrow}
-        </p>
-        <h2
-          id="contact-heading"
-          className="font-display mt-6 text-[clamp(3.2rem,10vw,10rem)] leading-[0.88] tracking-[-0.035em]"
-        >
-          {c.headlineA}
-          <br />
-          {c.headlineB}{" "}
-          <span className="text-ember italic">{c.headlineAccent}</span>
-          <br />
-          {c.headlineC}
-        </h2>
-        <p className="text-foreground/65 mt-8 max-w-[52ch] text-[16px] leading-[1.6] sm:text-[17px]">
-          {c.body}
-        </p>
+      <ReachingHands />
 
-        <div className="mt-12 flex flex-wrap items-center gap-4">
-          <a
-            href={`mailto:${EMAIL}`}
-            className="hover:bg-ember bg-foreground text-background inline-flex items-center gap-3 rounded-full px-7 py-4 text-[15px] font-medium transition-colors"
-          >
-            {c.email}{" "}
-            <span aria-hidden="true" className="rtl:-scale-x-100">
-              →
-            </span>
-          </a>
+      <div className="mt-14 sm:mt-20">
+        <Correction as="h2" id="contact-heading" size="huge" {...c.fix} />
+      </div>
+
+      <div className="wide:grid-cols-[4fr_8fr] wide:gap-12 mt-16 grid grid-cols-[minmax(0,1fr)] gap-10 sm:mt-28">
+        <div className="max-w-[34rem]">
+          <p className="text-[clamp(1.125rem,2vw,1.5rem)] leading-[1.35] font-medium">
+            {c.body}
+          </p>
           {WHATSAPP_NUMBER ? (
             <a
               href={whatsappHref(WHATSAPP_NUMBER)}
               target="_blank"
               rel="noopener noreferrer"
-              className="border-line hover:border-foreground inline-flex items-center gap-3 rounded-full border px-7 py-4 text-[15px] transition-colors"
+              className={`${LINK} mt-4`}
             >
               {c.whatsapp}
               <span className="sr-only"> ({c.opensInNewTab})</span>
             </a>
           ) : null}
-          <CopyEmail
-            email={EMAIL}
-            labels={{ copy: c.copy, copied: c.copied }}
-          />
         </div>
-
-        <footer className="border-line text-muted-foreground mt-28 grid gap-8 border-t pt-8 pb-12 font-mono text-[11px] tracking-[0.18em] uppercase md:grid-cols-[1fr_auto_1fr] md:items-center">
-          <span>
-            © {year} {studio.brand.name} · {studio.footer.rights}
-          </span>
-          <nav
-            aria-label={studio.footer.social}
-            className="flex flex-wrap gap-6"
-          >
-            {SOCIALS.map((s) => (
-              <a
-                key={s.id}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-foreground transition-colors"
-              >
-                {s.label}
-                <span className="sr-only"> ({c.opensInNewTab})</span>
-              </a>
-            ))}
-          </nav>
-          <div className="flex flex-wrap items-center gap-6 md:justify-end">
-            <span>{studio.brand.location}</span>
-            <MotionToggle labels={studio.motion} />
-          </div>
-        </footer>
+        <ContactLetter
+          email={EMAIL}
+          whatsapp={WHATSAPP_NUMBER}
+          newTab={c.opensInNewTab}
+          texts={c.letter}
+        />
       </div>
+
+      <div className="contact-email mt-24 sm:mt-40">
+        <a href={`mailto:${EMAIL}`} className="contact-address">
+          {EMAIL}
+        </a>
+        <div className="mt-3 flex flex-wrap gap-x-7">
+          <CopyButton text={EMAIL} labels={c.email} className={LINK} />
+          {WHATSAPP_NUMBER ? (
+            <a
+              href={whatsappHref(WHATSAPP_NUMBER)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={LINK}
+            >
+              {c.whatsapp}
+              <span className="sr-only"> ({c.opensInNewTab})</span>
+            </a>
+          ) : null}
+        </div>
+      </div>
+
+      <footer className="border-line mt-16 flex flex-wrap items-end justify-between gap-x-12 gap-y-8 border-t pt-8 text-[16px] leading-[1.45] font-medium sm:mt-24">
+        <div>
+          <Barcode className="h-9" />
+          <p className="mt-4">
+            © <CurrentYear built={year} /> {studio.brand.name}
+          </p>
+          <p>{studio.brand.location}</p>
+        </div>
+        <nav aria-label={studio.footer.social}>
+          <ul className="flex flex-wrap gap-x-7">
+            {CONTACT_LINKS.map((s) => (
+              <li key={s.id}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={LINK}
+                >
+                  {s.label}
+                  <span className="sr-only"> ({c.opensInNewTab})</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <a href="#top" className={LINK}>
+          {studio.footer.backToTop}
+        </a>
+      </footer>
     </section>
   );
 }
