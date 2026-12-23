@@ -5,16 +5,19 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 import type { ServiceGroup } from "@/lib/content/services";
 
-const ROBOTS: Partial<
-  Record<ServiceGroup, { src: string; width: number; height: number }>
+const ROBOTS: Record<
+  ServiceGroup,
+  { src: string; width: number; height: number }
 > = {
   brand: { src: "/robots/cap.webp", width: 808, height: 931 },
   motion: { src: "/robots/camera.webp", width: 560, height: 769 },
+  product: { src: "/robots/phone.webp", width: 1000, height: 654 },
+  automation: { src: "/robots/paper.webp", width: 900, height: 1291 },
 };
 
 /**
- * The robot doing the group's job: wearing the brand, filming the motion. It
- * rises into place the first time it is seen, and the camera flashes once.
+ * The robot doing the group's job: wearing the brand, filming the motion,
+ * showing the product, carrying the paperwork away. It rises into place the first time it is seen, and the camera flashes once.
  * Sizes and places are in globals.css under "service robots".
  */
 export function ServiceRobot({ group }: { group: ServiceGroup }): ReactNode {
@@ -40,7 +43,6 @@ export function ServiceRobot({ group }: { group: ServiceGroup }): ReactNode {
     };
   }, []);
 
-  if (!robot) return null;
   return (
     <div
       ref={box}

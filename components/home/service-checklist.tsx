@@ -24,6 +24,15 @@ type ChecklistService = {
   timeline: string;
 };
 
+/** These stand under or beside the list; the others look over its first line. */
+const STANDING: readonly ServiceGroup[] = ["motion", "automation"];
+
+/** Phones: keeps the outcome clear of the robot next to it. */
+const OUTCOME_SPACE: Partial<Record<ServiceGroup, string>> = {
+  brand: "max-sm:pr-28",
+  product: "max-sm:pr-[38vw]",
+};
+
 type Labels = { deliverables: string; timeline: string };
 
 function Service({
@@ -132,15 +141,14 @@ export function ServiceChecklist({
             key={g.id}
             className={`sheet ${i % 2 ? "theme-pen glow-rise" : "theme-paper"} bg-background px-5 pt-16 pb-28 sm:px-10 sm:pt-20`}
           >
-            {g.id === "motion" ? <ServiceRobot group={g.id} /> : null}
+            {STANDING.includes(g.id) ? <ServiceRobot group={g.id} /> : null}
             <div
               role="group"
               aria-labelledby={`group-${g.id}`}
-              className={`relative ${g.id === "motion" ? "service-films" : ""}`}
+              className={`relative ${STANDING.includes(g.id) ? `service-above service-above-${g.id}` : ""}`}
             >
-              {/* The robot in the cap looks over the first line of the list. */}
               <div className="relative pb-8 sm:pb-12">
-                {g.id === "brand" ? <ServiceRobot group={g.id} /> : null}
+                {STANDING.includes(g.id) ? null : <ServiceRobot group={g.id} />}
                 <h3
                   id={`group-${g.id}`}
                   className="relative text-[min(15.2vw,13rem)] leading-[0.9] font-black tracking-[-0.04em]"
@@ -148,7 +156,7 @@ export function ServiceChecklist({
                   {g.title}
                 </h3>
                 <p
-                  className={`relative mt-3 text-[clamp(1.125rem,2vw,1.75rem)] leading-[1.25] font-medium sm:mt-5 ${g.id === "brand" ? "max-sm:pr-28" : ""}`}
+                  className={`relative mt-3 text-[clamp(1.125rem,2vw,1.75rem)] leading-[1.25] font-medium sm:mt-5 ${OUTCOME_SPACE[g.id] ?? ""}`}
                 >
                   {g.outcome}
                 </p>

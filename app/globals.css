@@ -1083,15 +1083,35 @@ html[data-theme="dark"] .hero-fill {
   width: min(62vw, 34svh);
 }
 
+/* Head, shoulders and the phone it holds up. */
+.service-robot-product {
+  right: -0.5rem;
+  width: min(38vw, 12rem);
+}
+
+.service-robot-automation {
+  right: 0.5rem;
+  width: min(62vw, 34svh);
+}
+
 /* Room for the robot under the list. */
-.service-films {
+.service-above-motion {
   padding-bottom: calc(min(62vw, 34svh) * 1.373 - 5rem);
+}
+
+.service-above-automation {
+  padding-bottom: calc(min(62vw, 34svh) * 1.434 - 5rem);
 }
 
 @media (min-width: 640px) {
   .service-robot-brand {
     right: 0;
     width: clamp(12rem, 22vw, 20rem);
+  }
+
+  .service-robot-product {
+    right: 0;
+    width: min(30vw, 30rem);
   }
 }
 
@@ -1101,7 +1121,12 @@ html[data-theme="dark"] .hero-fill {
     width: min(29vw, 50svh);
   }
 
-  .service-films {
+  .service-robot-automation {
+    right: 2.5rem;
+    width: min(30vw, 45svh);
+  }
+
+  .service-above {
     padding-bottom: 0;
   }
 }
