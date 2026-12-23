@@ -9,7 +9,10 @@ import { ThemeToggle } from "./theme-toggle";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import { STRIKES } from "@/components/home/hero-art";
 
-type Studio = Dictionary["studio"];
+export type HeaderCopy = Pick<
+  Dictionary["studio"],
+  "brand" | "nav" | "theme"
+> & { contact: { opensInNewTab: string } };
 
 /** Drawn round the place you are, with the end of the line past its start. */
 function PenCircle(): ReactNode {
@@ -35,7 +38,7 @@ function PenCircle(): ReactNode {
  * back (globals.css under "site bar"). Below `lg` the links and the contact
  * button move into a full-screen menu (site-menu.tsx).
  */
-export function SiteHeader({ studio }: { studio: Studio }): ReactNode {
+export function SiteHeader({ studio }: { studio: HeaderCopy }): ReactNode {
   const active = useActiveSection();
   const [scrolled, setScrolled] = useState(false);
   const [folded, setFolded] = useState(false);

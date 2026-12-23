@@ -18,7 +18,7 @@ export function HomeAbout({ dict }: { dict: Dictionary }): ReactNode {
   const t = dict.home.testimonials;
   const facts = dict.aboutStudio.hero.facts;
 
-  // z-81 lifts it above the film grain (80), like the hero.
+  // Each section is its own layer (81), under the header (90).
   return (
     <section
       id="about"

@@ -12,6 +12,24 @@ const OLD_PAGES = {
 const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
   reactStrictMode: true,
+  images: {
+    // AVIF first: about a fifth smaller than WebP for the same picture.
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2678400, // 31 days
+  },
+  // Files in public/ are otherwise checked again on every visit, and the hero
+  // alone has 48 pictures. To replace one within a day, give it a new name.
+  headers: async () => [
+    {
+      source: "/:folder(hero|intro|ai|contact|robots|work|logos)/:file*",
+      headers: [
+        {
+          key: "Cache-Control",
+          value: "public, max-age=86400, stale-while-revalidate=2592000",
+        },
+      ],
+    },
+  ],
   redirects: () =>
     Object.entries(OLD_PAGES).map(([page, section]) => ({
       // With or without a language in front, in one hop.

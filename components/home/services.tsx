@@ -23,7 +23,7 @@ export function HomeServices({ dict }: { dict: Dictionary }): ReactNode {
     })),
   }));
 
-  // z-81 lifts it above the film grain (80), like the hero.
+  // Each section is its own layer (81), under the header (90).
   return (
     <section
       id="services"

@@ -200,7 +200,10 @@ export function ReachingHands(): ReactNode {
         near.disconnect();
         void Promise.all([
           ...HANDS.map((h) => load(h.src)),
-          document.fonts.ready,
+          // Not preloaded, and a canvas alone does not make the browser wait.
+          document.fonts
+            .load(`600 16px ${getComputedStyle(canvas).fontFamily}`)
+            .catch(() => []),
         ]).then(
           (all) => {
             if (gone) return;

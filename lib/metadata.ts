@@ -28,7 +28,7 @@ export function absoluteUrl(locale: Locale, path = "/"): string {
   return `${siteConfig.url}/${locale}${suffix}`;
 }
 
-/** hreflang map — every page advertises both locales plus an x-default. */
+/** hreflang map: every enabled locale plus an x-default. */
 function languageAlternates(path: string): Record<string, string> {
   const entries: Record<string, string> = {};
   for (const locale of LOCALES) {
@@ -130,6 +130,14 @@ export function profileJsonLd(
   const data = {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${siteConfig.url}/#website`,
+        name: siteConfig.name,
+        url,
+        inLanguage: locale,
+        publisher: { "@id": person["@id"] },
+      },
       {
         "@type": "ProfilePage",
         inLanguage: locale,

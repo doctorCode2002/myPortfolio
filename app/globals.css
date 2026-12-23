@@ -13,8 +13,6 @@
   color-scheme: dark;
 
   --background: #0b0b0c;
-  --surface: #111112;
-  --surface-2: #1a1a1b;
   --foreground: #ede8e0;
   --muted-foreground: #8f8a82;
   --line: rgb(237 232 224 / 0.1);
@@ -25,27 +23,16 @@
   /* "Blue pen" identity. The loader uses it; the rest of the site follows. */
   --pen: #2b2ff0;
   --ink: #0e0f14;
-  --font-brand:
-    var(--font-schibsted), var(--font-geist-sans), system-ui, sans-serif;
+  --font-brand: var(--font-schibsted), system-ui, sans-serif;
 
   --font-hand: var(--font-hand-latin), cursive;
 
-  --font-latin-sans:
-    var(--font-geist-sans), system-ui, -apple-system, sans-serif;
-  --font-latin-display: var(--font-instrument), ui-serif, Georgia, serif;
-  --font-latin-heading:
-    var(--font-inter-tight), var(--font-geist-sans), system-ui, sans-serif;
-
-  --font-sans: var(--font-latin-sans);
-  --font-display: var(--font-latin-display);
-  --font-heading: var(--font-latin-heading);
+  --font-sans: var(--font-brand);
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
   --color-foreground: var(--foreground);
   --color-muted-foreground: var(--muted-foreground);
   --color-line: var(--line);
@@ -56,8 +43,6 @@
   --color-ink: var(--ink);
   --color-mark: var(--mark);
   --font-sans: var(--font-sans);
-  --font-display: var(--font-display);
-  --font-heading: var(--font-heading);
   --font-mono: var(--font-mono);
   --font-brand: var(--font-brand);
   --font-hand: var(--font-hand);
@@ -624,17 +609,6 @@ html[data-theme="dark"] .hero-fill {
     transition-duration: 0.6s;
     transition-delay: 0.65s;
   }
-}
-
-/* ---------------------------------------------------------------- sheets
-   Used by the services. Each sheet fills the screen, then holds while the next one slides over it.
-   A taller sheet holds once its end is on screen. --sheet-h is set by
-   sheet-stack.tsx; the huge default means "never hold". */
-
-.sheet {
-  position: sticky;
-  top: min(0px, calc(100svh - var(--sheet-h, 999rem)));
-  min-height: 100svh;
 }
 
 /* ---------------------------------------------------------------- to-do
@@ -1834,12 +1808,4 @@ html {
   ::-webkit-scrollbar-corner {
     background: transparent;
   }
-}
-
-/* Hidden-scrollbar utility for horizontal rails (chips, marquees). */
-.no-scrollbar {
-  scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
 }

@@ -27,7 +27,7 @@ export function SiteFooter({ studio }: { studio: Studio }): ReactNode {
   const c = studio.contact;
   const year = new Date().getFullYear();
 
-  // z-81 lifts it above the film grain (80), like the other sections.
+  // Each section is its own layer (81), under the header (90).
   return (
     <section
       id="contact"

@@ -10,7 +10,7 @@ import {
 
 import { BrandMark } from "./brand-mark";
 import { NAV_SECTIONS, type useActiveSection } from "./site-nav";
-import type { Dictionary } from "@/app/[lang]/dictionaries";
+import type { HeaderCopy } from "./site-header";
 import { STRIKES } from "@/components/home/hero-art";
 import {
   SMOOTH_SCROLL_PAUSE,
@@ -41,7 +41,7 @@ export function SiteMenu({
   studio,
   active,
 }: {
-  studio: Dictionary["studio"];
+  studio: HeaderCopy;
   active: ReturnType<typeof useActiveSection>;
 }): ReactNode {
   const dialog = useRef<HTMLDialogElement>(null);

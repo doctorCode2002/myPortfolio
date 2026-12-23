@@ -14,7 +14,7 @@ import type { Dictionary } from "@/app/[lang]/dictionaries";
 export function HomeHero({ dict }: { dict: Dictionary }): ReactNode {
   const h = dict.home.hero;
 
-  // z-81 lifts it above the film grain (80), which would dirty the white.
+  // Each section is its own layer (81), under the header (90).
   return (
     <div className="hero-track">
       <section className="hero theme-paper font-brand bg-background wide:justify-between z-[81] flex flex-col overflow-hidden px-5 pt-[88px] pb-8 sm:px-10 sm:pt-24">

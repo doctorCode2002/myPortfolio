@@ -1,18 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Geist,
-  Geist_Mono,
-  Instrument_Serif,
-  Inter_Tight,
-  Schibsted_Grotesk,
-} from "next/font/google";
+import { Geist_Mono, Schibsted_Grotesk } from "next/font/google";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 
 import { getDictionary } from "./dictionaries";
 import { Providers } from "@/components/layout/providers";
 import { SkipToContent } from "@/components/layout/skip-to-content";
-import { Grain } from "@/components/site/grain";
 import { IntroLoader } from "@/components/site/intro-loader";
 import { HEAD_SCRIPT } from "@/components/site/intro-script";
 import { SiteFooter } from "@/components/site/site-footer";
@@ -27,27 +20,12 @@ export function generateStaticParams(): { lang: Locale }[] {
   return LOCALES.map((lang) => ({ lang }));
 }
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
+/** Only the code characters in the contact hands, at the end of the page. */
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
-});
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  display: "swap",
-});
-const interTight = Inter_Tight({
-  variable: "--font-inter-tight",
-  subsets: ["latin"],
-  display: "swap",
+  preload: false,
 });
 
 /** Brand typeface of the "Blue pen" identity. */
@@ -65,16 +43,7 @@ const hand = localFont({
   preload: false,
 });
 
-const FONT_VARS = [
-  geistSans,
-  geistMono,
-  instrument,
-  interTight,
-  schibsted,
-  hand,
-]
-  .map((f) => f.variable)
-  .join(" ");
+const FONT_VARS = [geistMono, schibsted, hand].map((f) => f.variable).join(" ");
 
 export const viewport: Viewport = {
   themeColor: "#0e0f14",
@@ -153,10 +122,17 @@ export default async function LocaleLayout({
             name={s.brand.name}
             year={String(new Date().getFullYear())}
           />
-          <SiteHeader studio={s} />
+          {/* Only what the header shows: all of it is sent to the browser. */}
+          <SiteHeader
+            studio={{
+              brand: s.brand,
+              nav: s.nav,
+              theme: s.theme,
+              contact: { opensInNewTab: s.contact.opensInNewTab },
+            }}
+          />
           {children}
           <SiteFooter studio={s} />
-          <Grain />
         </Providers>
       </body>
     </html>

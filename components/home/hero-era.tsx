@@ -74,7 +74,7 @@ export function HeroEra({ words }: { words: readonly string[] }): ReactNode {
     const small = window.innerWidth < 768;
     const load = async (i: number): Promise<void> => {
       const name = String(i).padStart(2, "0");
-      const file = await fetch(`/hero/turn/${small ? "s" : "l"}-${name}.webp`, {
+      const file = await fetch(`/hero/turn/${small ? "s" : "l"}-${name}.avif`, {
         signal: stop.signal,
       });
       if (!file.ok) return;
