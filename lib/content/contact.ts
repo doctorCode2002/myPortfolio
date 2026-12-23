@@ -41,6 +41,24 @@ export const SOCIALS: readonly Social[] = [
   },
 ] as const;
 
+/** The links in the menu and the footer: WhatsApp first, while it is set. */
+export const CONTACT_LINKS: readonly {
+  id: string;
+  href: string;
+  label: string;
+}[] = [
+  ...(WHATSAPP_NUMBER
+    ? [
+        {
+          id: "whatsapp",
+          href: whatsappHref(WHATSAPP_NUMBER),
+          label: "WhatsApp",
+        },
+      ]
+    : []),
+  ...SOCIALS,
+];
+
 /** Structured-data identity, mirrored from the previous site's src/lib/site.js. */
 export const PERSON = {
   name: "Mohammed Ashraf",

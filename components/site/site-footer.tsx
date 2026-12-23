@@ -8,8 +8,8 @@ import { ReachingHands } from "./reaching-hands";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import { Correction } from "@/components/home/correction";
 import {
+  CONTACT_LINKS,
   EMAIL,
-  SOCIALS,
   WHATSAPP_NUMBER,
   whatsappHref,
 } from "@/lib/content/contact";
@@ -69,7 +69,20 @@ export function SiteFooter({ studio }: { studio: Studio }): ReactNode {
         <a href={`mailto:${EMAIL}`} className="contact-address">
           {EMAIL}
         </a>
-        <CopyButton text={EMAIL} labels={c.email} className={`${LINK} mt-3`} />
+        <div className="mt-3 flex flex-wrap gap-x-7">
+          <CopyButton text={EMAIL} labels={c.email} className={LINK} />
+          {WHATSAPP_NUMBER ? (
+            <a
+              href={whatsappHref(WHATSAPP_NUMBER)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={LINK}
+            >
+              {c.whatsapp}
+              <span className="sr-only"> ({c.opensInNewTab})</span>
+            </a>
+          ) : null}
+        </div>
       </div>
 
       <footer className="border-line mt-16 flex flex-wrap items-end justify-between gap-x-12 gap-y-8 border-t pt-8 text-[16px] leading-[1.45] font-medium sm:mt-24">
@@ -82,7 +95,7 @@ export function SiteFooter({ studio }: { studio: Studio }): ReactNode {
         </div>
         <nav aria-label={studio.footer.social}>
           <ul className="flex flex-wrap gap-x-7">
-            {SOCIALS.map((s) => (
+            {CONTACT_LINKS.map((s) => (
               <li key={s.id}>
                 <a
                   href={s.href}

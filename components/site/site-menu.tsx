@@ -16,7 +16,7 @@ import {
   SMOOTH_SCROLL_PAUSE,
   SMOOTH_SCROLL_RESUME,
 } from "@/components/layout/smooth-scroll";
-import { EMAIL, SOCIALS } from "@/lib/content/contact";
+import { CONTACT_LINKS, EMAIL } from "@/lib/content/contact";
 
 /** Two lines that cross into an X while the menu is open. */
 function MenuIcon(): ReactNode {
@@ -196,8 +196,8 @@ export function SiteMenu({
             <a href={`mailto:${EMAIL}`} className="py-1">
               {EMAIL}
             </a>
-            <span className="flex gap-5">
-              {SOCIALS.map((s) => (
+            <span className="flex flex-wrap gap-x-5 gap-y-1">
+              {CONTACT_LINKS.map((s) => (
                 <a
                   key={s.id}
                   href={s.href}
