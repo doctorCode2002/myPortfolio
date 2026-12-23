@@ -1,63 +1,115 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import type { ServiceGroup } from "@/lib/content/services";
+import { isMotionAllowed } from "@/lib/motion";
+import {
+  SERVICE_IDS,
+  type ServiceGroup,
+  type ServiceId,
+} from "@/lib/content/services";
 
 const ROBOTS: Record<
-  ServiceGroup,
+  ServiceId,
   { src: string; width: number; height: number }
 > = {
-  brand: { src: "/robots/cap.webp", width: 808, height: 931 },
-  motion: { src: "/robots/camera.webp", width: 560, height: 769 },
-  product: { src: "/robots/phone.webp", width: 1000, height: 654 },
-  automation: { src: "/robots/paper.webp", width: 900, height: 1291 },
+  logo: { src: "/robots/logo.webp", width: 900, height: 1203 },
+  identity: { src: "/robots/cap.webp", width: 808, height: 931 },
+  aiDesign: { src: "/robots/prints.webp", width: 900, height: 1097 },
+  video: { src: "/robots/camera.webp", width: 560, height: 769 },
+  animation: { src: "/robots/juggle.webp", width: 1000, height: 1165 },
+  uiux: { src: "/robots/wireframe.webp", width: 1000, height: 1109 },
+  web: { src: "/robots/laptop.webp", width: 755, height: 878 },
+  mobile: { src: "/robots/phone.webp", width: 1000, height: 654 },
+  aiWorkflows: { src: "/robots/paper.webp", width: 900, height: 1291 },
 };
 
 /**
- * The robot doing the group's job: wearing the brand, filming the motion,
- * showing the product, carrying the paperwork away. It rises into place the first time it is seen, and the camera flashes once.
- * Sizes and places are in globals.css under "service robots".
+ * The blue wall beside the checklist. The robot doing the service you point at
+ * comes up from its foot, one for each of the nine. It hops when a service is
+ * ticked.
+ * Everything here repeats the list, so screen readers skip it. Layout is in
+ * globals.css under "services".
  */
-export function ServiceRobot({ group }: { group: ServiceGroup }): ReactNode {
-  const box = useRef<HTMLDivElement>(null);
-  const robot = ROBOTS[group];
+export function ServiceStage({
+  groups,
+  group,
+  on,
+  body,
+  hops,
+}: {
+  groups: { id: ServiceGroup; title: string }[];
+  group: ServiceGroup | undefined;
+  on: ServiceId | undefined;
+  body: string;
+  /** Goes up by one with every tick. */
+  hops: number;
+}): ReactNode {
+  const stage = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
 
+  // The robots waiting below the edge never count as on screen, so the browser
+  // would only load each one when it is called.
   useEffect(() => {
-    const el = box.current;
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    el.dataset.seen = "false";
+    const el = stage.current;
+    if (!el) return;
     const seen = new IntersectionObserver(
       ([entry]) => {
         if (!entry?.isIntersecting) return;
-        el.dataset.seen = "true";
+        setNear(true);
         seen.disconnect();
       },
-      { threshold: 0.35 }
+      { rootMargin: "100% 0px" }
     );
     seen.observe(el);
-    return () => {
-      seen.disconnect();
-      delete el.dataset.seen;
-    };
+    return () => seen.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!hops || !isMotionAllowed()) return;
+    stage.current
+      ?.querySelector("[data-on] img")
+      ?.animate(
+        [{ translate: "0 0" }, { translate: "0 -4%" }, { translate: "0 0" }],
+        { duration: 380, easing: "ease-in-out" }
+      );
+  }, [hops]);
 
   return (
     <div
-      ref={box}
+      ref={stage}
       aria-hidden="true"
-      className={`service-robot service-robot-${group}`}
+      className="service-stage theme-pen bg-background"
     >
-      <div className="size-full overflow-clip">
-        <Image
-          {...robot}
-          alt=""
-          sizes="(min-width: 1024px) 30vw, 60vw"
-          className="h-auto w-full"
-        />
-      </div>
-      {group === "motion" ? <span className="service-flash" /> : null}
+      {groups.map((g) => (
+        <p
+          key={g.id}
+          data-on={g.id === group || undefined}
+          className="service-name"
+        >
+          {g.title}
+        </p>
+      ))}
+      <p key={body} className="service-body">
+        {body}
+      </p>
+      {SERVICE_IDS.map((id) => (
+        <div
+          key={id}
+          data-on={id === on || undefined}
+          className={`service-robot service-robot-${id}`}
+        >
+          <Image
+            {...ROBOTS[id]}
+            alt=""
+            loading={near ? "eager" : "lazy"}
+            sizes="(min-width: 1024px) 40vw, 46vw"
+            className="h-auto w-full"
+          />
+          {id === "video" ? <span className="service-flash" /> : null}
+        </div>
+      ))}
     </div>
   );
 }

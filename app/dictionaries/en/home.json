@@ -98,6 +98,7 @@
       "I studied medicine at the Islamic University of Gaza before switching to Computer Systems Engineering at Al-Azhar.",
       "The habits carried over: read carefully, work from evidence, and don't guess when you can check."
     ],
+    "chart": "Vital signs",
     "cv": "Download my CV"
   },
   "mentoring": {
@@ -134,7 +135,11 @@
     "marks": {
       "tasneemB": "easy to understand",
       "tayma": "a real turning point",
-      "nourAldin": "in a practical way"
+      "nourAldin": "in a practical way",
+      "saja": "simple and clear",
+      "nour": "easy to follow",
+      "shahd": "always supportive",
+      "tasneemM": "excellent experience"
     },
     "pile": "What students say",
     "next": "Next student",

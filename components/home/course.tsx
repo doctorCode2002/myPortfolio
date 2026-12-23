@@ -1,17 +1,19 @@
 "use client";
 
+import { useScroll } from "motion/react";
 import Image from "next/image";
 import {
+  Fragment,
   useEffect,
   useId,
   useRef,
   useState,
+  type CSSProperties,
   type ReactNode,
   type RefObject,
 } from "react";
 
 import { QuoteSlip } from "./quote-slip";
-import { usePenInView } from "./use-pen-in-view";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import Stack from "@/components/vendor/reactbits/Stack";
 import { EMAIL } from "@/lib/content/contact";
@@ -30,9 +32,11 @@ const LOGOS: Record<string, string> = {
 /** AI has no logo of its own, so the robot from the hero stands in. */
 const ROBOT = "/hero/robot.webp";
 
-/** Centre line of public/ai/line.webp, in thousandths of its width. */
+/** Centre line of the chrome line, in thousandths of its picture's width. */
 const LINE =
   "M-26 193L-7 191L12 190L32 190L53 191L74 193L96 196L118 201L140 205L162 209L184 213L206 217L228 221L250 224L272 226L294 228L316 229L339 228L361 227L383 223L406 219L428 214L449 209L470 203L489 197L508 191L526 184L543 177L560 170L576 164L591 159L606 155L620 151L633 149L647 147L660 146L673 147L686 148L700 151L713 156L727 161L740 166L754 171L766 176L779 180L790 183L802 185L813 187L824 188L834 188L844 187L854 184L864 179L873 174L882 167L890 160L896 152L902 143L906 133L909 123L910 112L910 102L909 91L907 81L903 72L897 63L890 54L882 47L873 40L864 35L854 31L844 29L833 29L823 30L812 32L802 36L793 41L785 47L779 54L774 63L770 73L767 83L766 94L766 106L767 117L770 129L774 142L780 154L787 165L796 176L806 185L817 193L830 199L844 204L859 208L874 211L890 212L906 212L923 211L940 209L957 206L974 202L991 198L1008 193L1026 189L1026 189";
+/** The rest of it from the top of the loop, where line-over.webp takes over. */
+const LINE_OVER = `M${LINE.slice(LINE.indexOf("833 29"))}`;
 const LINE_BOX = { x: 0, y: 0, width: 1000, height: 257.3 };
 
 /** How long the pen stays on each word when it runs down the list by itself. */
@@ -167,33 +171,48 @@ function Pile({ copy: c, quotes }: { copy: Copy; quotes: Quote[] }): ReactNode {
   );
 }
 
-/** The chrome line under the invitation, drawn when it scrolls into view. */
+/**
+ * The chrome line under the invitation. Scrolling draws it, and scrolling back
+ * takes it away again. It crosses itself, so it is two pictures: the line up to
+ * the top of its loop, and the rest, which passes over it. In one picture the
+ * pen would uncover part of the second strand while drawing the first. Without
+ * JavaScript or motion it simply shows.
+ */
 function ChromeLine(): ReactNode {
   const mask = useId();
   const root = useRef<SVGSVGElement>(null);
   const pen = useRef<SVGPathElement>(null);
-  const image = useRef<SVGImageElement>(null);
+  const penOver = useRef<SVGPathElement>(null);
+  const { scrollYProgress } = useScroll({
+    // Only measured as an element, which an SVG is too.
+    target: root as unknown as RefObject<HTMLElement | null>,
+    offset: ["start 0.95", "start 0.35"],
+  });
 
-  usePenInView(
-    // Only read as an element, which an SVG is too.
-    root as unknown as RefObject<HTMLElement | null>,
-    () => {
-      image.current?.setAttribute("mask", `url(#${mask})`);
-      if (pen.current) pen.current.style.strokeDashoffset = "1";
-      return () => image.current?.removeAttribute("mask");
-    },
-    () => {
-      const p = pen.current;
-      if (!p) return;
-      p.style.strokeDashoffset = "0";
-      p.animate([{ strokeDashoffset: "1" }, { strokeDashoffset: "0" }], {
-        duration: 1800,
-        easing: "cubic-bezier(.45,.05,.3,1)",
-        fill: "backwards",
-      }).onfinish = () => image.current?.removeAttribute("mask");
-    }
-  );
+  useEffect(() => {
+    const [svg, first, second] = [root.current, pen.current, penOver.current];
+    if (!svg || !first || !second || !isMotionAllowed()) return;
+    const turn = 1 - second.getTotalLength() / first.getTotalLength();
+    const draw = (p: number): void => {
+      const over = Math.max(0, (p - turn) / (1 - turn));
+      first.style.strokeDashoffset = String(1 - p);
+      second.style.strokeDashoffset = String(1 - over);
+      // The round tip would show as a dot before the second strand starts.
+      second.style.visibility = over > 0 ? "" : "hidden";
+      svg.toggleAttribute("data-drawing", p < 1);
+    };
+    draw(scrollYProgress.get());
+    const stop = scrollYProgress.on("change", draw);
+    return () => {
+      stop();
+      svg.removeAttribute("data-drawing");
+    };
+  }, [scrollYProgress]);
 
+  const strands = [
+    { id: `${mask}-1`, ref: pen, d: LINE, src: "/ai/line.webp" },
+    { id: `${mask}-2`, ref: penOver, d: LINE_OVER, src: "/ai/line-over.webp" },
+  ];
   return (
     <svg
       ref={root}
@@ -201,20 +220,28 @@ function ChromeLine(): ReactNode {
       aria-hidden="true"
       className="course-stroke"
     >
-      <mask id={mask} maskUnits="userSpaceOnUse" {...LINE_BOX}>
-        <path
-          ref={pen}
-          d={LINE}
-          pathLength={1}
-          fill="none"
-          stroke="#fff"
-          strokeWidth={58}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeDasharray="1 2"
-        />
-      </mask>
-      <image ref={image} href="/ai/line.webp" {...LINE_BOX} />
+      {strands.map((s) => (
+        <Fragment key={s.id}>
+          <mask id={s.id} maskUnits="userSpaceOnUse" {...LINE_BOX}>
+            <path
+              ref={s.ref}
+              d={s.d}
+              pathLength={1}
+              fill="none"
+              stroke="#fff"
+              strokeWidth={58}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeDasharray="1 2"
+            />
+          </mask>
+          <image
+            href={s.src}
+            {...LINE_BOX}
+            style={{ "--mask": `url(#${s.id})` } as CSSProperties}
+          />
+        </Fragment>
+      ))}
     </svg>
   );
 }

@@ -28,20 +28,22 @@ export function HomeServices({ dict }: { dict: Dictionary }): ReactNode {
     <section
       id="services"
       aria-labelledby="services-title"
-      className="theme-paper font-brand bg-background relative z-[81] pt-20 sm:pt-28"
+      className="theme-paper font-brand bg-background relative z-[81]"
     >
-      <div className="px-5 sm:px-10">
-        <h2
-          id="services-title"
-          className="max-w-[9ch] text-[clamp(2.75rem,9vw,9rem)] leading-[0.92] font-black tracking-[-0.035em]"
-        >
-          {c.title}
-        </h2>
-        <p className="font-hand text-mark mt-4 origin-left -rotate-3 text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.9]">
-          {c.note}
-        </p>
-      </div>
       <ServiceChecklist
+        heading={
+          <>
+            <h2
+              id="services-title"
+              className="max-w-[9ch] text-[clamp(2.75rem,9vw,9rem)] leading-[0.92] font-black tracking-[-0.035em]"
+            >
+              {c.title}
+            </h2>
+            <p className="font-hand text-mark mt-4 origin-left -rotate-3 text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.9]">
+              {c.note}
+            </p>
+          </>
+        }
         groups={list}
         copy={c}
         labels={{

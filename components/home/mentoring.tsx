@@ -3,7 +3,15 @@ import type { ReactNode } from "react";
 import { Course } from "./course";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 
-const STUDENTS = ["tasneemB", "tayma", "nourAldin"] as const;
+const STUDENTS = [
+  "tasneemB",
+  "tayma",
+  "nourAldin",
+  "saja",
+  "nour",
+  "shahd",
+  "tasneemM",
+] as const;
 
 /** Mentoring: what I teach, what students say, and an invitation. */
 export function HomeMentoring({ dict }: { dict: Dictionary }): ReactNode {

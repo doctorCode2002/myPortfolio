@@ -9,6 +9,7 @@ import { usePenInView } from "./use-pen-in-view";
 const SIZES = {
   large:
     "wide:text-[clamp(1.875rem,2.9vw,3.25rem)] text-[clamp(1.125rem,min(6.2vw,9vw_-_0.65rem),2.75rem)]",
+  huge: "wide:text-[min(4.3vw,8svh)] text-[clamp(1.5rem,7vw,3.25rem)]",
   small: "text-[clamp(1.25rem,min(5.6vw,3.2svh),1.75rem)]",
 };
 
@@ -21,7 +22,7 @@ export function QuoteSlip({
   quote: string;
   /** Exact words from the quote. If they are not in it, nothing is marked. */
   mark: string;
-  size?: "large" | "small";
+  size?: "large" | "huge" | "small";
 }): ReactNode {
   const root = useRef<HTMLQuoteElement>(null);
   const line = useRef<SVGSVGElement>(null);
@@ -56,6 +57,7 @@ export function QuoteSlip({
               {mark}
               <svg
                 ref={line}
+                data-mark=""
                 viewBox="-30 85 1060 105"
                 preserveAspectRatio="none"
                 aria-hidden="true"

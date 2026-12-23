@@ -12,11 +12,14 @@ export function AboutTitle({
   circled,
   title,
   note,
+  children,
 }: {
   id: string;
   circled: string;
   title: string;
   note: string;
+  /** Sits beside the note on wide screens. */
+  children: ReactNode;
 }): ReactNode {
   const mask = useId();
   const root = useRef<HTMLDivElement>(null);
@@ -55,7 +58,7 @@ export function AboutTitle({
     <div ref={root}>
       <h2
         id={id}
-        className="max-w-[8ch] text-[clamp(2.75rem,11vw,11rem)] leading-[1.1] font-black tracking-[-0.035em]"
+        className="text-[clamp(2.75rem,11vw,11rem)] leading-[1.1] font-black tracking-[-0.035em]"
       >
         <span className="relative inline-block whitespace-nowrap">
           {circled}
@@ -83,13 +86,16 @@ export function AboutTitle({
             <path ref={loop} d={LOOP} />
           </svg>
         </span>{" "}
-        {title}
+        <span className="block">{title}</span>
       </h2>
-      <p className="font-hand text-mark mt-4 origin-left -rotate-3 text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.9]">
-        <span ref={hand} className="inline-block pr-[0.1em]">
-          {note}
-        </span>
-      </p>
+      <div className="wide:flex-row wide:justify-between mt-4 flex flex-col gap-8">
+        <p className="font-hand text-mark origin-left -rotate-3 text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.9]">
+          <span ref={hand} className="inline-block pr-[0.1em]">
+            {note}
+          </span>
+        </p>
+        {children}
+      </div>
     </div>
   );
 }
