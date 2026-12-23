@@ -62,6 +62,8 @@ export const CONTACT_LINKS: readonly {
 /** Structured-data identity, mirrored from the previous site's src/lib/site.js. */
 export const PERSON = {
   name: "Mohammed Ashraf",
+  /** The other name people search for; it is also the domain. */
+  alternateName: "Mohammed Abu Taleb",
   jobTitle: "Designer & Full-Stack Developer",
   sameAs: SOCIALS.map((s) => s.href),
   knowsAbout: [

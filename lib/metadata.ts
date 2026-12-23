@@ -122,6 +122,7 @@ export function profileJsonLd(
     "@type": "Person",
     "@id": `${siteConfig.url}/#person`,
     name: PERSON.name,
+    alternateName: PERSON.alternateName,
     jobTitle: PERSON.jobTitle,
     url,
     sameAs: [...PERSON.sameAs],
