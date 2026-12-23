@@ -8,7 +8,7 @@ import { usePenInView } from "./use-pen-in-view";
 
 const SIZES = {
   large:
-    "wide:text-[clamp(1.875rem,2.9vw,3.25rem)] text-[clamp(1.25rem,6.2vw,2.75rem)]",
+    "wide:text-[clamp(1.875rem,2.9vw,3.25rem)] text-[clamp(1.125rem,min(6.2vw,9vw_-_0.65rem),2.75rem)]",
   small: "text-[clamp(1.25rem,min(5.6vw,3.2svh),1.75rem)]",
 };
 
@@ -44,7 +44,7 @@ export function QuoteSlip({
   return (
     <blockquote
       ref={root}
-      className={`leading-[1.12] font-black tracking-[-0.025em] ${SIZES[size]}`}
+      className={`leading-[1.12] font-black tracking-[-0.025em] text-balance ${SIZES[size]}`}
     >
       {at < 0 ? (
         quote

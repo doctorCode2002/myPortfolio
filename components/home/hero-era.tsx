@@ -120,11 +120,14 @@ export function HeroEra({ words }: { words: readonly string[] }): ReactNode {
     let shown = -1;
     let dirty = true;
 
-    const read = (): number =>
-      clamp(
-        -track.getBoundingClientRect().top /
-          Math.max(1, track.offsetHeight - window.innerHeight)
-      );
+    // The scroll while the hero holds. On a short screen the hero is taller than
+    // the screen, and scrolls to its end first so its text can be read.
+    const length = (): number =>
+      Math.max(1, track.offsetHeight - hero.offsetHeight);
+    const read = (): number => {
+      const before = Math.max(0, hero.offsetHeight - window.innerHeight);
+      return clamp((-track.getBoundingClientRect().top - before) / length());
+    };
 
     const picture = (turn: number): ImageBitmap | undefined => {
       const all = pictures.current;
@@ -147,7 +150,7 @@ export function HeroEra({ words }: { words: readonly string[] }): ReactNode {
       hero.style.setProperty("--into", String(into));
       hero.style.setProperty("--fill", String(during(p, TIMES.fill)));
 
-      const moving = p * (track.offsetHeight - vh) > DRIFT_ENDS;
+      const moving = p * length() > DRIFT_ENDS;
       hero.toggleAttribute("data-moving", moving);
       const dpr = Math.min(window.devicePixelRatio, vw < 768 ? 2 : 1.5);
       const width = Math.round(vw * dpr);
