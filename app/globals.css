@@ -458,8 +458,176 @@ html[data-theme="dark"] .hero-fill {
   background: var(--ink);
 }
 
+/* ---------------------------------------------------------------- work
+   A row to swipe. Wide screens get the shelf below it: every project's words
+   share one place, and work-shelf.tsx says which column is the open one. */
+
+.shelf {
+  --side: 1.25rem;
+  --slide: min(82vw, 44rem, 100svh);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--slide);
+  grid-template-rows: repeat(3, auto);
+  gap: 1.5rem 1.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--side);
+  padding: 2.5rem var(--side) 6rem;
+  /* Room for the last project to stop where the others do. */
+  padding-inline-end: calc(100% - var(--slide) - var(--side));
+  scrollbar-width: none;
+}
+
+.case {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  scroll-snap-align: start;
+}
+
+.case-panel {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  align-self: start;
+}
+
+.case-image {
+  width: 100%;
+  height: auto;
+}
+
+.case-tint {
+  position: absolute;
+  inset: 0;
+  background: rgb(43 47 240 / 0.86);
+  transition: opacity 0.45s;
+}
+
+[data-on] .case-tint {
+  opacity: 0;
+}
+
+.case-name {
+  display: none;
+}
+
+.case-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+@media (scripting: none) {
+  .case-tint {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .shelf {
+    --side: 2.5rem;
+  }
+}
+
+@media (min-width: 1200px) and (min-aspect-ratio: 1/1) and (scripting: enabled) {
+  .shelf {
+    --height: min(56svh, 36vw);
+    --open: calc(var(--height) * 1.6);
+    --closed: calc((100% - var(--open) - 2rem) / 4);
+    grid-auto-flow: row;
+    grid-template-columns: var(--columns);
+    grid-template-rows: auto var(--height) auto;
+    gap: 2rem 0.5rem;
+    overflow: visible;
+    padding: 3.5rem var(--side) 9rem;
+    transition: grid-template-columns 0.75s cubic-bezier(0.2, 0.7, 0.1, 1);
+  }
+
+  .case {
+    display: contents;
+  }
+
+  .case-words,
+  .case-text {
+    grid-column: 1 / -1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+  }
+
+  .case-words {
+    grid-row: 1;
+  }
+
+  .case-text {
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 34rem) auto;
+    justify-content: start;
+    align-items: baseline;
+    gap: 2rem;
+  }
+
+  [data-on] :is(.case-words, .case-text) {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.25s 0.12s;
+  }
+
+  .case-panel {
+    grid-row: 2;
+    grid-column: var(--column);
+    align-self: stretch;
+  }
+
+  /* As wide as the open panel, so opening uncovers it instead of stretching. */
+  .case-image {
+    position: absolute;
+    left: 50%;
+    width: var(--open);
+    max-width: none;
+    height: 100%;
+    translate: -50%;
+  }
+
+  .case-name {
+    display: block;
+    position: absolute;
+    bottom: 1.25rem;
+    left: 50%;
+    translate: -50%;
+    color: #fff;
+    font-size: clamp(1.75rem, 2.6vw, 3.25rem);
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+  }
+
+  /* The pen marks wait until their project opens. */
+  .case-words [data-mark] {
+    clip-path: inset(-20% 110% -20% -10%);
+  }
+
+  [data-on] .case-words [data-mark] {
+    clip-path: inset(-20% -10% -20% -10%);
+    transition: clip-path 0.4s ease-in-out 0.3s;
+  }
+
+  [data-on] .case-words ins [data-mark] {
+    transition-duration: 0.6s;
+    transition-delay: 0.65s;
+  }
+}
+
 /* ---------------------------------------------------------------- sheets
-   Used by the work and the services. Each sheet fills the screen, then holds while the next one slides over it.
+   Used by the services. Each sheet fills the screen, then holds while the next one slides over it.
    A taller sheet holds once its end is on screen. --sheet-h is set by
    sheet-stack.tsx; the huge default means "never hold". */
 

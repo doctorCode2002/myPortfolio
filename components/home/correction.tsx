@@ -24,8 +24,11 @@ export function Correction({
   text: string;
   wrong: string;
   right: string;
-  /** Huge puts the answer beside the crossed-out word instead of under it. */
-  size?: "large" | "huge";
+  /**
+   * Huge puts the answer beside the crossed-out word instead of under it. Row
+   * keeps the sentence on one line on wide screens.
+   */
+  size?: "large" | "huge" | "row";
 }): ReactNode {
   const root = useRef<HTMLHeadingElement & HTMLParagraphElement>(null);
   const strike = useRef<SVGSVGElement>(null);
@@ -47,17 +50,20 @@ export function Correction({
   );
 
   const huge = size === "huge";
+  const type = {
+    huge: "text-[clamp(2.75rem,15vw,17rem)] leading-[0.92]",
+    large:
+      "wide:text-[clamp(3.5rem,5.1vw,6.5rem)] text-[clamp(2.25rem,10vw,5rem)] leading-[0.98]",
+    row: "wide:text-[min(4.6vw,8.4svh)] text-[clamp(2rem,min(9vw,11svh),3.75rem)] leading-[0.98]",
+  }[size];
   return (
-    <Tag
-      ref={root}
-      id={id}
-      className={`font-black tracking-[-0.03em] ${huge ? "text-[clamp(2.75rem,15vw,17rem)] leading-[0.92]" : "wide:text-[clamp(3.5rem,5.1vw,6.5rem)] text-[clamp(2.25rem,10vw,5rem)] leading-[0.98]"}`}
-    >
+    <Tag ref={root} id={id} className={`font-black tracking-[-0.03em] ${type}`}>
       {text} {huge && <br />}
       <del className="relative inline-block whitespace-nowrap no-underline">
         {wrong}
         <svg
           ref={strike}
+          data-mark=""
           viewBox="-30 85 1060 105"
           preserveAspectRatio="none"
           aria-hidden="true"
@@ -69,7 +75,11 @@ export function Correction({
       <ins
         className={`font-hand text-mark origin-left -rotate-3 leading-[0.8] font-normal tracking-normal no-underline ${huge ? "ml-[0.06em] inline-block translate-y-[0.06em] text-[1.05em]" : "mt-[0.2em] block text-[1.35em]"}`}
       >
-        <span ref={note} className="inline-block pr-[0.1em] whitespace-nowrap">
+        <span
+          ref={note}
+          data-mark=""
+          className="inline-block pr-[0.1em] whitespace-nowrap"
+        >
           {right}
         </span>
       </ins>
