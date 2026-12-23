@@ -2,9 +2,11 @@
 
 import type { ReactNode } from "react";
 
+import { withInkDrop } from "@/lib/ink-drop";
 import { setDark, useIsDark } from "@/lib/theme";
 
-/** One icon for both states: a circle, half ink and half paper. */
+/** One icon for both states: a circle, half ink and half paper. The change
+ * itself is a drop of ink falling out of it (lib/ink-drop.ts). */
 export function ThemeToggle({ label }: { label: string }): ReactNode {
   const dark = useIsDark();
   return (
@@ -13,10 +15,14 @@ export function ThemeToggle({ label }: { label: string }): ReactNode {
       aria-label={label}
       aria-pressed={dark}
       title={label}
-      onClick={() => setDark(!dark)}
+      onClick={(e) => withInkDrop(e.currentTarget, () => setDark(!dark))}
       className="hover:text-mark grid size-10 place-items-center transition-colors"
     >
-      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6">
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        className={`size-6 ${dark ? "rotate-180" : ""}`}
+      >
         <circle
           cx="12"
           cy="12"

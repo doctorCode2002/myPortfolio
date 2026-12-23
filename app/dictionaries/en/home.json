@@ -79,5 +79,39 @@
     "title": "I also teach what I build.",
     "body": "A 40-hour frontend program, one-to-one code reviews, and AI-assisted development workflows for students and junior developers.",
     "cta": "See mentoring"
+  },
+  "todo": {
+    "wrong": "Your",
+    "rest": "to-do list.",
+    "right": "the robot's!",
+    "body": "A lead fills in your form at 2 a.m. By the time you wake up, it is answered and on your calendar.",
+    "tasks": [
+      {
+        "title": "Look up the lead",
+        "detail": "Company, size and budget."
+      },
+      {
+        "title": "Score the fit",
+        "detail": "An AI model checks it against your criteria."
+      },
+      {
+        "title": "Write the reply",
+        "detail": "Personal, in your tone of voice."
+      },
+      {
+        "title": "Update the CRM",
+        "detail": "Deal created, nothing copied by hand."
+      },
+      {
+        "title": "Offer a call",
+        "detail": "A free slot from your calendar."
+      },
+      {
+        "title": "Send the report",
+        "detail": "In Slack at 8:00."
+      }
+    ],
+    "done": "good morning!",
+    "note": "This is an example. I build each automation around the way you work, and measure it before and after."
   }
 }

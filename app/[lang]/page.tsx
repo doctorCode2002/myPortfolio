@@ -6,8 +6,8 @@ import { HomeHero } from "@/components/home/hero";
 import { HomeServices } from "@/components/home/services";
 import { HomeTeasers } from "@/components/home/teasers";
 import { HomeTestimonials } from "@/components/home/testimonials";
+import { HomeTodo } from "@/components/home/todo";
 import { HomeWork } from "@/components/home/work";
-import { HomeWorkflow } from "@/components/home/workflow";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { createMetadata } from "@/lib/metadata";
 import { PageTransition } from "@/components/site/page-transition";
@@ -32,7 +32,7 @@ export async function generateMetadata({
 
 /**
  * Home, work-first: hero → work → services checklist →
- * AI workflow (swarm) → testimonials → About / Mentoring. The contact close
+ * the robot's to-do list → testimonials → About / Mentoring. The contact close
  * and footer come from the root layout.
  */
 export default async function HomePage({
@@ -50,7 +50,7 @@ export default async function HomePage({
         <HomeHero dict={dict} />
         <HomeWork dict={dict} />
         <HomeServices dict={dict} />
-        <HomeWorkflow dict={dict} />
+        <HomeTodo dict={dict} />
         <HomeTestimonials dict={dict} />
         <HomeTeasers locale={locale} dict={dict} />
       </main>
