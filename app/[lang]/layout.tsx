@@ -4,14 +4,17 @@ import {
   Geist_Mono,
   Instrument_Serif,
   Inter_Tight,
+  Schibsted_Grotesk,
 } from "next/font/google";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 
 import { getDictionary } from "./dictionaries";
 import { Providers } from "@/components/layout/providers";
 import { SkipToContent } from "@/components/layout/skip-to-content";
 import { Grain } from "@/components/site/grain";
-import { HEAD_SCRIPT, IntroLoader } from "@/components/site/intro-loader";
+import { IntroLoader } from "@/components/site/intro-loader";
+import { HEAD_SCRIPT } from "@/components/site/intro-script";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { HTML_LANG, LOCALES, dirFor, isLocale, type Locale } from "@/lib/i18n";
@@ -47,7 +50,29 @@ const interTight = Inter_Tight({
   display: "swap",
 });
 
-const FONT_VARS = [geistSans, geistMono, instrument, interTight]
+/** Brand typeface of the "Blue pen" identity. */
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+/** Nanum Pen Script (OFL), cut down to Latin: the full file carries Korean. */
+const hand = localFont({
+  src: "../fonts/hand-latin.woff2",
+  variable: "--font-hand-latin",
+  display: "swap",
+  preload: false,
+});
+
+const FONT_VARS = [
+  geistSans,
+  geistMono,
+  instrument,
+  interTight,
+  schibsted,
+  hand,
+]
   .map((f) => f.variable)
   .join(" ");
 
@@ -98,7 +123,6 @@ export default async function LocaleLayout({
   const locale: Locale = isLocale(lang) ? lang : "en";
   const dict = await getDictionary(locale);
   const s = dict.studio;
-  const introWords = Object.values(s.services.groups).map((g) => g.title);
 
   return (
     <html
@@ -124,9 +148,9 @@ export default async function LocaleLayout({
         <Providers>
           <SkipToContent label={s.nav.skipToContent} />
           <IntroLoader
-            labels={s.loader}
-            words={introWords}
+            label={s.loader.label}
             name={s.brand.name}
+            year={String(new Date().getFullYear())}
           />
           <SiteHeader locale={locale} studio={s} />
           {children}

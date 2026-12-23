@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* The hero sits side by side on landscape screens and stacks on the rest. */
+@custom-variant wide (@media (min-width: 1200px) and (min-aspect-ratio: 1/1));
+
 /* ---------------------------------------------------------------------------
    Obsidian Studio — one dark theme.
    Near-black base, warm off-white type, a single ember accent.
@@ -18,6 +21,14 @@
   --ember: #ff5a1f;
   --ember-foreground: #0b0b0c;
   --ring: #ff5a1f;
+
+  /* "Blue pen" identity. The loader uses it; the rest of the site follows. */
+  --pen: #2b2ff0;
+  --ink: #0e0f14;
+  --font-brand:
+    var(--font-schibsted), var(--font-geist-sans), system-ui, sans-serif;
+
+  --font-hand: var(--font-hand-latin), cursive;
 
   --font-latin-sans:
     var(--font-geist-sans), system-ui, -apple-system, sans-serif;
@@ -41,10 +52,14 @@
   --color-ember: var(--ember);
   --color-ember-foreground: var(--ember-foreground);
   --color-ring: var(--ring);
+  --color-pen: var(--pen);
+  --color-ink: var(--ink);
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
   --font-heading: var(--font-heading);
   --font-mono: var(--font-mono);
+  --font-brand: var(--font-brand);
+  --font-hand: var(--font-hand);
 }
 
 html {
@@ -122,14 +137,159 @@ html[data-motion="off"] *::after {
 
 .intro-loader {
   display: none;
+  /* Drawing progress and pen position, kept up to date by the head script. */
+  --intro-p: 0;
+  --intro-x: 356;
+  --intro-y: 672;
 }
 
 html[data-intro] .intro-loader {
-  display: flex;
+  display: block;
+}
+
+/* Drawn frame by frame. The motion-off rules above give everything a 0.01ms
+   transition, which would leave the mask a step behind and hide the logo. */
+html[data-motion] .intro-loader * {
+  transition: none !important;
+}
+
+.intro-logo {
+  transform: rotate(calc((1 - var(--intro-p)) * -5deg))
+    scale(calc(0.94 + 0.06 * var(--intro-p)));
+}
+
+.intro-pen {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: calc((1 - var(--intro-p)) * 1px);
+}
+
+.intro-spark {
+  transform: translate(calc(var(--intro-x) * 1px), calc(var(--intro-y) * 1px));
+}
+
+/* Breathes, so a slow download looks like waiting and not like a freeze. */
+.intro-spark circle {
+  animation: intro-breathe 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes intro-breathe {
+  from {
+    transform: scale(0.8);
+  }
+  to {
+    transform: scale(1.15);
+  }
+}
+
+.intro-barcode {
+  clip-path: inset(0 calc((1 - var(--intro-p)) * 100%) 0 0);
+}
+
+.intro-square {
+  opacity: clamp(0.18, (var(--intro-p) - var(--at)) * 1000 + 0.18, 1);
 }
 
 html[data-intro] {
   overflow: hidden;
+}
+
+/* ---------------------------------------------------------------- blue pen
+   Sections move to the new identity one at a time: put the theme class on a
+   section and every colour token inside it follows. */
+
+.theme-white,
+.theme-pen {
+  color: var(--foreground);
+}
+
+.theme-white {
+  color-scheme: light;
+  --background: #fff;
+  --foreground: var(--ink);
+  --muted-foreground: #5b5e6e;
+  --line: rgb(14 15 20 / 0.14);
+  --strike: var(--pen);
+  --note: var(--pen);
+  --ember: var(--pen);
+  --ember-foreground: #fff;
+  --ring: var(--pen);
+}
+
+.theme-pen {
+  --background: var(--pen);
+  --foreground: #fff;
+  --muted-foreground: rgb(255 255 255 / 0.8);
+  --line: rgb(255 255 255 / 0.28);
+  /* Blue marks vanish on blue: cross out in ink, answer in white. */
+  --strike: var(--ink);
+  --note: #fff;
+  --ember: #fff;
+  --ember-foreground: var(--pen);
+  --ring: #fff;
+}
+
+/* ---------------------------------------------------------------- hero
+   Everything is sized from the section height (--h), the width of the words (--w)
+   and the robot's width (--r). The jaw is 1.054 robot widths below the top of
+   the image; the robot is hung from there. */
+
+.hero {
+  --h: max(100svh, 54rem);
+  --w: calc(100vw - 2.5rem);
+  --r: min(80vw, calc(var(--h) * 0.42));
+  --jaw: 0.99;
+  min-height: var(--h);
+}
+
+@media (min-width: 640px) {
+  .hero {
+    --w: min(100vw - 5rem, 46rem);
+    --r: min(80vw, calc(var(--h) * 0.37));
+  }
+}
+
+/* The same condition as the "wide" variant. */
+@media (min-width: 1200px) and (min-aspect-ratio: 1/1) {
+  .hero {
+    --h: max(100svh, 40rem);
+    --w: min(52vw, calc(var(--h) * 0.8));
+    --r: min(46vw, calc(var(--h) * 0.72));
+    --jaw: 0.87;
+  }
+}
+
+.hero-scene {
+  width: var(--r);
+  top: calc(var(--h) * var(--jaw) - var(--r) * 1.054);
+}
+
+.hero-words {
+  width: var(--w);
+  aspect-ratio: 1000 / 760;
+}
+
+/* ---------------------------------------------------------------- work
+   Each sheet fills the screen, then holds while the next one slides over it.
+   A taller sheet holds once its end is on screen. --sheet-h is set by
+   sheet-stack.tsx; the huge default means "never hold". */
+
+.work-sheet {
+  position: sticky;
+  top: min(0px, calc(100svh - var(--sheet-h, 999rem)));
+  min-height: 100svh;
+}
+
+.hero-led {
+  animation: hero-led 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes hero-led {
+  from {
+    opacity: 0.15;
+  }
+  to {
+    opacity: 0.95;
+  }
 }
 
 /* ---------------------------------------------------------------- misc */

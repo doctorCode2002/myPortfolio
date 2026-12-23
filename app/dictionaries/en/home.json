@@ -1,11 +1,38 @@
 {
   "hero": {
-    "eyebrow": "Design, code & AI studio",
-    "headlineA": "Brands, products",
-    "headlineB": "and AI that works.",
-    "intro": "I design identities, cut videos, build web and mobile products, and wire AI into the work that slows your team down. One person end to end — no hand-offs between agencies.",
-    "ctaPrimary": "Start a project",
-    "ctaSecondary": "See the work"
+    "artLabel": "The words very good, crossed out and corrected by hand to excellent",
+    "headline": "Brands, products and AI that works.",
+    "intro": "I design identities, cut videos, build web and mobile products, and wire AI into the work that slows your team down. One person end to end — no hand-offs between agencies."
+  },
+  "proof": {
+    "title": "What was wrong, and how I fixed it.",
+    "more": "More work",
+    "fixes": {
+      "waco": {
+        "text": "Every update needs",
+        "wrong": "a developer.",
+        "right": "just their team!",
+        "alt": "The WACO home page: engineering and technology solutions for the future of industry"
+      },
+      "teryaq": {
+        "text": "Studying medicine from",
+        "wrong": "everywhere.",
+        "right": "one place!",
+        "alt": "The Teryaq home page in Arabic, with a sample page of its study notes"
+      },
+      "khidmty": {
+        "text": "To book an electrician,",
+        "wrong": "sign up first.",
+        "right": "just book!",
+        "alt": "The Khidmty home page in Arabic, with an electrician at work"
+      },
+      "saleh": {
+        "text": "A portfolio should",
+        "wrong": "steal the show.",
+        "right": "show the work!",
+        "alt": "Saleh Abu Rayya's portfolio in Arabic, with a designer drawing at a desk"
+      }
+    }
   },
   "marquee": {
     "label": "Services"

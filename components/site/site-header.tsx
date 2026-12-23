@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
+import { BrandMark } from "./brand-mark";
 import { MotionToggle } from "./motion-toggle";
 import { SITE_ROUTES, isActivePath } from "./site-nav";
 import {
@@ -18,8 +19,8 @@ import { localePath, type Locale } from "@/lib/i18n";
 type Studio = Dictionary["studio"];
 
 /**
- * Fixed header. Transparent over the top of the page, then a blurred bar; it
- * slides away while scrolling down and returns on any scroll up. Below `md`
+ * Fixed header, in the "Blue pen" identity: white, with a blurred bar once the
+ * page scrolls. It slides away while scrolling down and returns on any scroll up. Below `md`
  * the links move into a full-screen menu.
  */
 export function SiteHeader({
@@ -116,21 +117,17 @@ export function SiteHeader({
       <header
         onFocusCapture={() => setHidden(false)}
         style={{ viewTransitionName: "site-header" }}
-        className={`fixed inset-x-0 top-0 z-[90] transition-[transform,background-color,border-color] duration-500 ease-[cubic-bezier(.2,.7,.1,1)] ${
+        className={`theme-white font-brand fixed inset-x-0 top-0 z-[90] transition-[transform,background-color,border-color] duration-500 ease-[cubic-bezier(.2,.7,.1,1)] ${
           hidden && !open ? "-translate-y-full" : "translate-y-0"
-        } ${scrolled ? "border-line bg-background/70 border-b backdrop-blur-xl" : "border-b border-transparent"}`}
+        } ${scrolled ? "border-line bg-background border-b" : "bg-background border-b border-transparent"}`}
       >
-        <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-4 px-5 sm:h-[72px] sm:px-10">
-          <Link
-            href={home}
-            className="font-display text-2xl leading-none tracking-tight"
-            aria-label={studio.brand.name}
-          >
-            M<span className="text-ember italic">a</span>
+        <div className="flex h-16 w-full items-center justify-between gap-4 px-5 sm:h-[72px] sm:px-10">
+          <Link href={home} className="text-pen" aria-label={studio.brand.name}>
+            <BrandMark className="size-9 sm:size-10" />
           </Link>
 
           <nav aria-label={t.label} className="hidden md:block">
-            <ul className="text-foreground/60 flex items-center gap-8 font-mono text-[11px] tracking-[0.2em] uppercase lg:gap-10">
+            <ul className="flex items-center gap-8 text-[15px] font-medium lg:gap-10">
               {SITE_ROUTES.map((r) => {
                 const active = isActivePath(pathname, r.path);
                 return (
@@ -138,12 +135,12 @@ export function SiteHeader({
                     <Link
                       href={localePath(locale, r.path)}
                       aria-current={active ? "page" : undefined}
-                      className={`hover:text-foreground relative py-2 transition-colors ${active ? "text-foreground" : ""}`}
+                      className={`hover:text-pen relative py-2 transition-colors ${active ? "text-pen" : ""}`}
                     >
                       {t[r.key]}
                       {active ? (
                         <span
-                          className="bg-ember absolute -bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full"
+                          className="bg-pen absolute -bottom-0.5 left-0 size-1.5"
                           aria-hidden="true"
                         />
                       ) : null}
@@ -157,7 +154,7 @@ export function SiteHeader({
           <div className="flex items-center gap-2">
             <a
               href={contactHref}
-              className="border-line hover:border-foreground hover:bg-foreground hover:text-background hidden rounded-full border px-4 py-2 text-[13px] transition-colors min-[420px]:inline-block"
+              className="bg-pen hover:bg-ink hidden px-4 py-2.5 text-[15px] leading-none font-medium text-white transition-colors min-[420px]:inline-block"
             >
               {t.cta}
             </a>
@@ -167,7 +164,7 @@ export function SiteHeader({
               aria-expanded={open}
               aria-controls="site-menu"
               onClick={() => setOpen(true)}
-              className="border-line rounded-full border px-4 py-2 font-mono text-[11px] tracking-[0.18em] uppercase md:hidden"
+              className="text-pen px-2 py-2.5 text-[15px] leading-none font-medium md:hidden"
             >
               {t.menu}
             </button>
@@ -183,20 +180,17 @@ export function SiteHeader({
               aria-modal="true"
               aria-label={t.menu}
               data-lenis-prevent
-              className="bg-background text-foreground fixed inset-0 z-[9500] flex flex-col overflow-y-auto px-5 pt-5 pb-10 md:hidden"
+              className="theme-pen font-brand bg-background fixed inset-0 z-[9500] flex flex-col overflow-y-auto px-5 pt-5 pb-10 md:hidden"
             >
               <div className="flex items-center justify-between">
-                <Link
-                  href={home}
-                  className="font-display text-2xl leading-none tracking-tight"
-                >
-                  M<span className="text-ember italic">a</span>
+                <Link href={home} aria-label={studio.brand.name}>
+                  <BrandMark className="size-9" />
                 </Link>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
                   autoFocus
-                  className="border-line rounded-full border px-4 py-2 font-mono text-[11px] tracking-[0.18em] uppercase"
+                  className="px-2 py-2.5 text-[15px] leading-none font-medium"
                 >
                   {t.close}
                 </button>
@@ -219,12 +213,9 @@ export function SiteHeader({
                               ? "page"
                               : undefined
                           }
-                          className="font-display border-line aria-[current=page]:text-ember flex items-baseline gap-4 border-b py-4 text-[clamp(2.4rem,11vw,3.75rem)] leading-none tracking-[-0.03em] motion-safe:animate-[site-menu-in_600ms_cubic-bezier(.2,.7,.1,1)_both]"
+                          className="border-line flex items-center gap-4 border-b py-4 text-[clamp(2.4rem,11vw,3.75rem)] leading-none font-black tracking-[-0.03em] aria-[current=page]:underline aria-[current=page]:decoration-4 aria-[current=page]:underline-offset-8 motion-safe:animate-[site-menu-in_600ms_cubic-bezier(.2,.7,.1,1)_both]"
                           style={{ animationDelay: `${60 + i * 55}ms` }}
                         >
-                          <span className="text-ember font-mono text-[11px] tracking-[0.2em]">
-                            0{i + 1}
-                          </span>
                           {t[r.key]}
                         </Link>
                       </li>
@@ -234,13 +225,8 @@ export function SiteHeader({
               </nav>
               <style>{`@keyframes site-menu-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}`}</style>
 
-              <div className="text-muted-foreground mt-10 flex flex-col gap-5 font-mono text-[11px] tracking-[0.18em] uppercase">
-                <a
-                  href={`mailto:${EMAIL}`}
-                  className="tracking-normal normal-case"
-                >
-                  {EMAIL}
-                </a>
+              <div className="mt-10 flex flex-col gap-5 text-[15px] font-medium">
+                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <span className="flex gap-4">
                     {SOCIALS.map((s) => (

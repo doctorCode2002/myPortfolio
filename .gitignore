@@ -40,3 +40,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# third-party component pack (licence: not for standalone sharing)
+/annnimate-starter-pack/

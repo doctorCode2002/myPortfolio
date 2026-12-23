@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { CopyEmail } from "./copy-email";
+import { CurrentYear } from "./current-year";
 import { MotionToggle } from "./motion-toggle";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import {
@@ -82,7 +83,8 @@ export function SiteFooter({ studio }: { studio: Studio }): ReactNode {
 
         <footer className="border-line text-muted-foreground mt-28 grid gap-8 border-t pt-8 pb-12 font-mono text-[11px] tracking-[0.18em] uppercase md:grid-cols-[1fr_auto_1fr] md:items-center">
           <span>
-            © {year} {studio.brand.name} · {studio.footer.rights}
+            © <CurrentYear built={year} /> {studio.brand.name} ·{" "}
+            {studio.footer.rights}
           </span>
           <nav
             aria-label={studio.footer.social}

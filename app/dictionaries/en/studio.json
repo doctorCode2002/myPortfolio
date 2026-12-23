@@ -25,9 +25,7 @@
     "toggle": "Turn animations on or off"
   },
   "loader": {
-    "label": "Loading",
-    "status": "Loading the studio",
-    "skip": "Skip intro"
+    "label": "Loading"
   },
   "contact": {
     "eyebrow": "Contact",
