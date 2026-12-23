@@ -331,6 +331,248 @@ html[data-theme="dark"] .theme-paper {
   }
 }
 
+/* ---------------------------------------------------------------- slips
+   Client quotes on paper. Each slip holds in the middle of the screen while the
+   next one lands on it, a little lower and at its own angle. */
+
+.slip {
+  --slip: min(32rem, 74svh);
+  display: flex;
+  min-height: var(--slip);
+  rotate: var(--tilt);
+}
+
+@media (min-height: 560px) {
+  .slip {
+    position: sticky;
+    top: calc((100svh - var(--slip)) / 2 + var(--i) * 0.625rem);
+  }
+
+  /* Not a bottom margin: that would lift the pile before the last slip lands. */
+  .slip + .slip {
+    margin-top: 28svh;
+  }
+}
+
+/* Tabbing to a link on a covered slip brings that slip to the top. */
+.slip:has(:focus-visible) {
+  z-index: 1;
+}
+
+/* Beside the slips on wide screens, the heading holds with them. */
+@media (min-width: 1200px) and (min-aspect-ratio: 1/1) and (min-height: 560px) {
+  .slips-title {
+    position: sticky;
+    top: calc((100svh - min(32rem, 74svh)) / 2);
+  }
+}
+
+/* ---------------------------------------------------------------- course
+   Mentoring. A plain column first; the sideways version is below it, and
+   course.tsx moves the track and draws the line. */
+
+.course-stage {
+  padding: 6rem 1.25rem;
+}
+
+.course-line,
+.course-chrome {
+  display: none;
+}
+
+.course-logo {
+  display: inline-block;
+  width: auto;
+  height: 0.74em;
+  margin-inline-end: 0.16em;
+  vertical-align: baseline;
+}
+
+.course-track {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.course-title,
+.course-word {
+  font-size: clamp(3rem, 13vw, 9rem);
+  line-height: 0.95;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.course-body {
+  max-width: 34rem;
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+.course-stop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.5rem;
+}
+
+.course-note {
+  color: var(--mark);
+  font-family: var(--font-hand);
+  font-size: clamp(2.25rem, 8vw, 5rem);
+  line-height: 0.9;
+  rotate: -3deg;
+}
+
+.course-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.course-slip {
+  display: flex;
+  max-width: 34rem;
+  min-height: 20rem;
+  padding: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .course-stage {
+    padding: 8rem 2.5rem;
+  }
+
+  .course-slip {
+    padding: 2rem;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+  /* A box, not padding: sticky only holds inside the content. */
+  .course::after {
+    content: "";
+    display: block;
+    height: var(--run, 500vw);
+  }
+
+  .course-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding: 0;
+    overflow: clip;
+  }
+
+  .course-line,
+  .course-chrome {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    stroke-width: clamp(6px, 1.1svh, 12px);
+  }
+
+  [data-chrome] .course-line {
+    display: none;
+  }
+
+  /* Pops up from the line when it gets there, and back down on the way back. */
+  .course-logo {
+    transform: scale(0) rotate(-50deg);
+    transform-origin: 50% 100%;
+    transition: transform 0.25s ease-in;
+  }
+
+  .course-logo[data-on] {
+    transform: none;
+    transition: transform 0.65s cubic-bezier(0.3, 2.1, 0.45, 1);
+  }
+
+  .course-track {
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+    width: max-content;
+    height: 100%;
+    padding-inline: 1.25rem max(1.25rem, 7vw);
+    --wave: 11svh;
+    will-change: transform;
+  }
+
+  .course-title {
+    font-size: min(32svh, 36vw);
+    white-space: nowrap;
+  }
+
+  .course-body {
+    width: min(74vw, 27rem);
+    margin-inline: clamp(3rem, 8vw, 8rem) 0;
+  }
+
+  .course-stop {
+    position: relative;
+    display: block;
+    margin-inline-start: clamp(9rem, 28svh, 20rem);
+    translate: 0 var(--wave);
+  }
+
+  .course-stop:nth-child(even) {
+    translate: 0 calc(var(--wave) * -0.8);
+  }
+
+  .course-stop .course-word,
+  .course-end .course-word {
+    display: inline-block;
+    font-size: min(30svh, 40vw);
+    white-space: nowrap;
+  }
+
+  .course-note {
+    position: absolute;
+    bottom: 100%;
+    left: 0.1em;
+    font-size: min(9svh, 13vw);
+    white-space: nowrap;
+  }
+
+  .course-slip {
+    flex: none;
+    width: min(78vw, 27rem);
+    min-height: min(26rem, 56svh);
+    margin-inline-start: clamp(2rem, 5vw, 5rem);
+  }
+
+  .course-slip:first-child {
+    margin-inline-start: clamp(9rem, 14vw, 14rem);
+  }
+
+  .course-end {
+    gap: clamp(2rem, 6svh, 4rem);
+    margin-inline-start: clamp(9rem, 28svh, 20rem);
+  }
+
+  /* All of it on one screen, because this is where the track stops. */
+  .course-end .course-word {
+    font-size: min(28svh, 16.5vw);
+  }
+}
+
+/* Tall screens have room for bigger waves. */
+@media (max-aspect-ratio: 3/4) and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+  .course-track {
+    --wave: 17svh;
+  }
+}
+
+@media (min-width: 640px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+  .course-track {
+    padding-inline-start: 2.5rem;
+  }
+}
+
 /* ---------------------------------------------------------------- menu
    data-state is set by site-menu.tsx. Opening: the circle grows, then the
    lines rise one by one. Closing: everything goes back at once, faster. */

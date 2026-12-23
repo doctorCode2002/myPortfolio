@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import { localePath, type Locale } from "@/lib/i18n";
-import { MonogramPanel } from "@/components/site/monogram-panel";
 
 function Arrow(): ReactNode {
   return (
@@ -16,48 +15,23 @@ function Arrow(): ReactNode {
   );
 }
 
-/** About + Mentoring, side by side: who you'd be working with, and what else they do. */
-export function HomeTeasers({
+/** Mentoring, still in the old look until its section is rebuilt. */
+export function HomeMentoring({
   locale,
   dict,
 }: {
   locale: Locale;
   dict: Dictionary;
 }): ReactNode {
-  const a = dict.home.about;
   const m = dict.home.mentoring;
 
   return (
     <section
-      aria-label={`${a.eyebrow} · ${m.eyebrow}`}
+      aria-label={m.eyebrow}
       className="px-5 pt-24 pb-24 sm:px-10 sm:pt-36 sm:pb-36"
     >
-      <div className="mx-auto grid max-w-[1440px] gap-4 lg:grid-cols-12">
-        <article className="border-line bg-surface grid overflow-hidden rounded-[28px] border sm:grid-cols-5 lg:col-span-8">
-          <MonogramPanel className="aspect-[4/5] sm:col-span-2 sm:aspect-auto" />
-          <div className="flex flex-col justify-between gap-10 p-7 sm:col-span-3 sm:p-10">
-            <p className="text-muted-foreground font-mono text-[11px] tracking-[0.22em] uppercase">
-              (05) {a.eyebrow}
-            </p>
-            <div>
-              <h2 className="font-display text-[clamp(2.4rem,4.5vw,4rem)] leading-[0.95] tracking-[-0.02em]">
-                {a.title}{" "}
-                <span className="text-ember italic">{a.titleAccent}</span>
-              </h2>
-              <p className="text-foreground/65 mt-5 max-w-[46ch] text-[16px] leading-[1.6]">
-                {a.body}
-              </p>
-            </div>
-            <Link
-              href={localePath(locale, "/about")}
-              className="group border-line hover:border-foreground hover:bg-foreground hover:text-background inline-flex w-fit items-center gap-3 rounded-full border px-6 py-3 text-[14px] transition-colors"
-            >
-              {a.cta} <Arrow />
-            </Link>
-          </div>
-        </article>
-
-        <article className="border-line flex flex-col justify-between gap-10 rounded-[28px] border p-7 sm:p-10 lg:col-span-4">
+      <div className="mx-auto grid max-w-[1440px] gap-4">
+        <article className="border-line flex flex-col justify-between gap-10 rounded-[28px] border p-7 sm:p-10">
           <p className="text-muted-foreground font-mono text-[11px] tracking-[0.22em] uppercase">
             (06) {m.eyebrow}
           </p>

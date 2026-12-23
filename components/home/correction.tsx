@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 
 import { STRIKES } from "./hero-art";
 import { hide, write } from "./pen-write";
-import { isMotionAllowed } from "@/lib/motion";
+import { usePenInView } from "./use-pen-in-view";
 
 /**
  * A sentence corrected by hand: the last words are crossed out and the right
@@ -12,46 +12,41 @@ import { isMotionAllowed } from "@/lib/motion";
  * Server-rendered in its final state, so it reads without JavaScript or motion.
  */
 export function Correction({
+  as: Tag = "p",
+  id,
   text,
   wrong,
   right,
 }: {
+  as?: "p" | "h2" | "h3";
+  id?: string;
   text: string;
   wrong: string;
   right: string;
 }): ReactNode {
-  const root = useRef<HTMLParagraphElement>(null);
+  const root = useRef<HTMLHeadingElement & HTMLParagraphElement>(null);
   const strike = useRef<SVGSVGElement>(null);
   const note = useRef<HTMLSpanElement>(null);
 
-  useEffect(() => {
-    const el = root.current;
-    if (!el || !isMotionAllowed()) return;
-    // Already on screen or above it: leave it as it is.
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
-
-    const marks = [strike.current, note.current];
-    marks.forEach(hide);
-    const seen = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry) return;
-        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
-        seen.disconnect();
-        write(strike.current, 420, 250);
-        write(note.current, 700, 800);
-      },
-      { rootMargin: "0px 0px -30% 0px" }
-    );
-    seen.observe(el);
-    return () => {
-      seen.disconnect();
-      for (const m of marks) if (m) m.style.clipPath = "";
-    };
-  }, []);
+  usePenInView(
+    root,
+    () => {
+      const marks = [strike.current, note.current];
+      marks.forEach(hide);
+      return () => {
+        for (const m of marks) if (m) m.style.clipPath = "";
+      };
+    },
+    () => {
+      write(strike.current, 420, 250);
+      write(note.current, 700, 800);
+    }
+  );
 
   return (
-    <p
+    <Tag
       ref={root}
+      id={id}
       className="wide:text-[clamp(3.5rem,5.1vw,6.5rem)] text-[clamp(2.25rem,10vw,5rem)] leading-[0.98] font-black tracking-[-0.03em]"
     >
       {text}{" "}
@@ -72,6 +67,6 @@ export function Correction({
           {right}
         </span>
       </ins>
-    </p>
+    </Tag>
   );
 }

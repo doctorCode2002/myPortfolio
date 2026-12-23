@@ -1,0 +1,22 @@
+import type { ReactNode } from "react";
+
+import { Course } from "./course";
+import type { Dictionary } from "@/app/[lang]/dictionaries";
+
+const STUDENTS = ["tasneemB", "tayma", "nourAldin"] as const;
+
+/** Mentoring: what I teach, what students say, all on one pen line. */
+export function HomeMentoring({ dict }: { dict: Dictionary }): ReactNode {
+  const quotes = STUDENTS.map((id) => ({ id, ...dict.mentoring.items[id] }));
+
+  // z-81 lifts it above the film grain (80), like the hero.
+  return (
+    <section
+      id="mentoring"
+      aria-labelledby="mentoring-title"
+      className="theme-paper font-brand bg-background relative z-[81]"
+    >
+      <Course id="mentoring-title" copy={dict.home.mentoring} quotes={quotes} />
+    </section>
+  );
+}

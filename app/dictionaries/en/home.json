@@ -64,21 +64,75 @@
   },
   "testimonials": {
     "eyebrow": "Kind words",
-    "title": "What clients say"
+    "title": "What clients say",
+    "fix": {
+      "text": "Take",
+      "wrong": "my word for it.",
+      "right": "theirs!"
+    },
+    "marks": {
+      "eyad": "perfectly",
+      "saleh": "exceeded expectations",
+      "ahmad": "always met",
+      "omar": "clean code"
+    },
+    "site": "See the site"
   },
   "about": {
-    "eyebrow": "About",
-    "title": "One person,",
-    "titleAccent": "the whole job.",
-    "body": "I'm Mohammed — a designer and full-stack developer who also teaches frontend. You talk to the person doing the work, from the first sketch to the last deploy.",
-    "cta": "More about me",
-    "portraitAlt": "Portrait of Mohammed Ashraf"
+    "circled": "One person,",
+    "title": "the whole job.",
+    "note": "that's me!",
+    "body": "I'm Mohammed, a designer and full-stack developer who also teaches frontend. You talk to the person doing the work, from the first sketch to the last deploy.",
+    "fix": {
+      "text": "I was meant to fix",
+      "wrong": "people.",
+      "right": "products!"
+    },
+    "story": [
+      "I studied medicine at the Islamic University of Gaza before switching to Computer Systems Engineering at Al-Azhar.",
+      "The habits carried over: read carefully, work from evidence, and don't guess when you can check."
+    ],
+    "cv": "Download my CV"
   },
   "mentoring": {
     "eyebrow": "Mentoring",
     "title": "I also teach what I build.",
     "body": "A 40-hour frontend program, one-to-one code reviews, and AI-assisted development workflows for students and junior developers.",
-    "cta": "See mentoring"
+    "cta": "See mentoring",
+    "lessons": [
+      {
+        "word": "HTML",
+        "note": "the bones"
+      },
+      {
+        "word": "CSS",
+        "note": "the looks"
+      },
+      {
+        "word": "JavaScript",
+        "note": "the moves"
+      },
+      {
+        "word": "React",
+        "note": "the parts"
+      },
+      {
+        "word": "Git",
+        "note": "the undo button"
+      },
+      {
+        "word": "AI",
+        "note": "the study buddy"
+      }
+    ],
+    "marks": {
+      "tasneemB": "easy to understand",
+      "tayma": "a real turning point",
+      "nourAldin": "in a practical way"
+    },
+    "turn": "Your turn.",
+    "ask": "Ask about mentoring",
+    "subject": "Frontend mentoring"
   },
   "todo": {
     "wrong": "Your",
