@@ -1,10 +1,17 @@
 "use client";
 
-import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import {
+  motion,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, type ReactNode } from "react";
 
 import { STROKE_BOX, STROKE_PATH } from "./hero-art";
+import { DRIFT_ENDS } from "./hero-era";
 import { PenStroke } from "./pen-stroke";
 import { useIntroReveal } from "./use-intro-reveal";
 import { useMotionAllowed } from "@/lib/motion";
@@ -27,14 +34,13 @@ export function HeroScene(): ReactNode {
   const px = useMotionValue(0);
   const py = useMotionValue(0);
   const spring = { stiffness: 60, damping: 18, mass: 0.6 };
-  const x = useSpring(
-    useTransform(px, (v) => v * -DRIFT),
-    spring
-  );
-  const y = useSpring(
-    useTransform(py, (v) => v * -DRIFT * 0.5),
-    spring
-  );
+  const dx = useSpring(px, spring);
+  const dy = useSpring(py, spring);
+  // Back in place before the scroll takes the robot over (hero-era.tsx).
+  const { scrollY } = useScroll();
+  const free = useTransform(scrollY, [0, DRIFT_ENDS], [1, 0]);
+  const x = useTransform(() => dx.get() * free.get() * -DRIFT);
+  const y = useTransform(() => dy.get() * free.get() * -DRIFT * 0.5);
 
   useEffect(() => {
     if (!allowed || !window.matchMedia("(pointer: fine)").matches) return;
@@ -71,7 +77,7 @@ export function HeroScene(): ReactNode {
       style={{ x, y }}
       className="hero-scene pointer-events-none absolute end-0 aspect-[1500/2039]"
     >
-      <div ref={robot} className="absolute inset-0">
+      <div ref={robot} className="hero-robot absolute inset-0">
         <Image
           src="/hero/robot.webp"
           alt=""
@@ -99,7 +105,7 @@ export function HeroScene(): ReactNode {
         reach={130}
         duration={1800}
         delay={1550}
-        className="absolute top-[45.61%] -left-[265%] w-[390%] max-w-none"
+        className="hero-stroke absolute top-[45.61%] -left-[265%] w-[390%] max-w-none"
       />
     </motion.div>
   );

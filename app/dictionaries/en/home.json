@@ -1,18 +1,24 @@
 {
   "hero": {
     "artLabel": "The words very good, crossed out and corrected by hand to excellent",
+    "era": ["NEW", "ERA"],
     "headline": "Brands, products and AI that works.",
     "intro": "I design identities, cut videos, build web and mobile products, and wire AI into the work that slows your team down. One person end to end — no hand-offs between agencies."
   },
   "proof": {
     "title": "What was wrong, and how I fixed it.",
-    "more": "More work",
     "fixes": {
       "waco": {
         "text": "Every update needs",
         "wrong": "a developer.",
         "right": "just their team!",
         "alt": "The WACO home page: engineering and technology solutions for the future of industry"
+      },
+      "bilahodoud": {
+        "text": "Donors give to",
+        "wrong": "a promise.",
+        "right": "real projects!",
+        "alt": "The Bila Hodoud charity's home page in Arabic, with buttons to donate and to see its projects"
       },
       "teryaq": {
         "text": "Studying medicine from",

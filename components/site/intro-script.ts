@@ -49,7 +49,7 @@ export const HEAD_SCRIPT = `(function () {
   try {
     var html = document.documentElement;
     html.dataset.motion = matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on";
-    html.dataset.theme = localStorage.getItem("theme") === "dark" ? "dark" : "light";
+    if (localStorage.getItem("theme") === "light") html.dataset.theme = "light";
     if (sessionStorage.getItem("${INTRO_SEEN_KEY}") && !${REPLAY}) return;
 
     var intro = (window.__intro = { app: false, drawn: false, onDrawn: null });

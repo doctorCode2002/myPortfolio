@@ -26,7 +26,7 @@ export function HomeAbout({ dict }: { dict: Dictionary }): ReactNode {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="theme-pen font-brand bg-background relative z-[81] px-5 pt-24 pb-24 sm:px-10 sm:pt-32 sm:pb-36"
+      className="theme-pen glow-band font-brand bg-background relative z-[81] px-5 pt-24 pb-24 sm:px-10 sm:pt-32 sm:pb-36"
     >
       <div className="wide:grid-cols-[8fr_4fr] wide:items-end grid gap-10">
         <AboutTitle id="about-title" {...a} />

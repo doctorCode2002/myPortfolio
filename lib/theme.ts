@@ -3,9 +3,9 @@
 import { useSyncExternalStore } from "react";
 
 /**
- * Light or dark. The site opens light, the look of the brand; a visitor's
- * choice is remembered. It is mirrored on <html data-theme="light|dark">, set
- * before first paint by the inline head script (intro-script.ts), and
+ * Light or dark. The site opens dark; a visitor's choice is remembered. It is
+ * mirrored on <html data-theme="light|dark">: served as dark, and changed before
+ * first paint by the inline head script (intro-script.ts) if they chose light.
  * globals.css does the rest.
  */
 export const THEME_STORAGE_KEY = "theme";
@@ -20,7 +20,7 @@ export function useIsDark(): boolean {
   return useSyncExternalStore(
     subscribe,
     () => document.documentElement.dataset.theme === "dark",
-    () => false
+    () => true
   );
 }
 

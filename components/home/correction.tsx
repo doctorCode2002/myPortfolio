@@ -17,12 +17,15 @@ export function Correction({
   text,
   wrong,
   right,
+  size = "large",
 }: {
   as?: "p" | "h2" | "h3";
   id?: string;
   text: string;
   wrong: string;
   right: string;
+  /** Huge puts the answer beside the crossed-out word instead of under it. */
+  size?: "large" | "huge";
 }): ReactNode {
   const root = useRef<HTMLHeadingElement & HTMLParagraphElement>(null);
   const strike = useRef<SVGSVGElement>(null);
@@ -43,13 +46,14 @@ export function Correction({
     }
   );
 
+  const huge = size === "huge";
   return (
     <Tag
       ref={root}
       id={id}
-      className="wide:text-[clamp(3.5rem,5.1vw,6.5rem)] text-[clamp(2.25rem,10vw,5rem)] leading-[0.98] font-black tracking-[-0.03em]"
+      className={`font-black tracking-[-0.03em] ${huge ? "text-[clamp(2.75rem,15vw,17rem)] leading-[0.92]" : "wide:text-[clamp(3.5rem,5.1vw,6.5rem)] text-[clamp(2.25rem,10vw,5rem)] leading-[0.98]"}`}
     >
-      {text}{" "}
+      {text} {huge && <br />}
       <del className="relative inline-block whitespace-nowrap no-underline">
         {wrong}
         <svg
@@ -62,7 +66,9 @@ export function Correction({
           <path d={STRIKES[0]} fill="var(--strike)" />
         </svg>
       </del>{" "}
-      <ins className="font-hand text-mark mt-[0.2em] block origin-left -rotate-3 text-[1.35em] leading-[0.8] font-normal tracking-normal no-underline">
+      <ins
+        className={`font-hand text-mark origin-left -rotate-3 leading-[0.8] font-normal tracking-normal no-underline ${huge ? "ml-[0.06em] inline-block translate-y-[0.06em] text-[1.05em]" : "mt-[0.2em] block text-[1.35em]"}`}
+      >
         <span ref={note} className="inline-block pr-[0.1em] whitespace-nowrap">
           {right}
         </span>

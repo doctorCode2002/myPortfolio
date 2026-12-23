@@ -4,7 +4,7 @@
     "role": "Design, code & AI studio",
     "description": "Mohammed Ashraf is a one-person design, code and AI studio: logo design, visual identity, video editing, web and mobile development, and AI workflow automation for clients in the Gulf and worldwide.",
     "home": {
-      "title": "Home",
+      "title": "Mohammed Ashraf | Design, code & AI studio",
       "description": "Brands, products and AI that works. Selected work, nine services, and a direct line to start a project."
     },
     "projects": {
@@ -81,25 +81,17 @@
         "title": "Khidmty",
         "description": "A home-services marketplace connecting customers with manually verified electricians, plumbers, carpenters, and painters — bilingual Arabic/English, and no account required to book."
       },
-      "civicmind": {
-        "title": "CivicMind",
-        "description": "A civic engagement platform built with an AI Week team: citizens file reports, and trained models judge the category, the responsible department, and how urgent it is."
-      },
-      "onyx": {
-        "title": "ONYX E-commerce",
-        "description": "A storefront built around motion — product transitions and cart interactions that keep the browsing rhythm intact."
-      },
       "saleh": {
         "title": "Saleh Portfolio",
         "description": "A portfolio for a graphic designer, where the site had to get out of the way of the work it was showing."
       },
-      "eyad": {
-        "title": "Eyad Portfolio",
-        "description": "A portfolio and services site for a professional designer, built to be updated without a developer in the loop."
-      },
       "waco": {
         "title": "WACO",
         "description": "A trilingual site for an industrial and engineering consultancy in Riyadh: Arabic-first and right-to-left with full English and Chinese, light and dark themes, two structured lead forms, and a Filament admin where the team manages services, projects, partners, the team, the blog, news and testimonials."
+      },
+      "bilahodoud": {
+        "title": "Bila Hodoud",
+        "description": "An Arabic and English site for a charity working in Gaza and Africa: every project has its own page with field photos, and the team manages projects, partners and posts from a dashboard."
       },
       "teryaq": {
         "title": "Teryaq",

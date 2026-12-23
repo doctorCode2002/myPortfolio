@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 
 import { TICKS } from "./hero-art";
+import { ServiceRobot } from "./service-robot";
 import { SheetStack } from "./sheet-stack";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import { EMAIL } from "@/lib/content/contact";
@@ -129,19 +130,30 @@ export function ServiceChecklist({
         {groups.map((g, i) => (
           <li
             key={g.id}
-            className={`sheet ${i % 2 ? "theme-pen" : "theme-paper"} bg-background px-5 pt-16 pb-28 sm:px-10 sm:pt-20`}
+            className={`sheet ${i % 2 ? "theme-pen glow-rise" : "theme-paper"} bg-background px-5 pt-16 pb-28 sm:px-10 sm:pt-20`}
           >
-            <div role="group" aria-labelledby={`group-${g.id}`}>
-              <h3
-                id={`group-${g.id}`}
-                className="text-[min(15.2vw,13rem)] leading-[0.9] font-black tracking-[-0.04em]"
-              >
-                {g.title}
-              </h3>
-              <p className="mt-3 text-[clamp(1.125rem,2vw,1.75rem)] leading-[1.25] font-medium sm:mt-5">
-                {g.outcome}
-              </p>
-              <ul className="mt-8 grid gap-x-12 sm:mt-12 lg:grid-cols-3">
+            {g.id === "motion" ? <ServiceRobot group={g.id} /> : null}
+            <div
+              role="group"
+              aria-labelledby={`group-${g.id}`}
+              className={`relative ${g.id === "motion" ? "service-films" : ""}`}
+            >
+              {/* The robot in the cap looks over the first line of the list. */}
+              <div className="relative pb-8 sm:pb-12">
+                {g.id === "brand" ? <ServiceRobot group={g.id} /> : null}
+                <h3
+                  id={`group-${g.id}`}
+                  className="relative text-[min(15.2vw,13rem)] leading-[0.9] font-black tracking-[-0.04em]"
+                >
+                  {g.title}
+                </h3>
+                <p
+                  className={`relative mt-3 text-[clamp(1.125rem,2vw,1.75rem)] leading-[1.25] font-medium sm:mt-5 ${g.id === "brand" ? "max-sm:pr-28" : ""}`}
+                >
+                  {g.outcome}
+                </p>
+              </div>
+              <ul className="grid gap-x-12 lg:grid-cols-3">
                 {g.services.map((s) => (
                   <Service
                     key={s.id}

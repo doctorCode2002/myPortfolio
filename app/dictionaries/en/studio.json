@@ -26,20 +26,55 @@
     "label": "Loading"
   },
   "contact": {
-    "eyebrow": "Contact",
-    "headlineA": "Let's make",
-    "headlineB": "something",
-    "headlineAccent": "worth",
-    "headlineC": "noticing.",
+    "fix": {
+      "text": "This is the",
+      "wrong": "end.",
+      "right": "start!"
+    },
     "body": "Tell me what you're building, your timeline and a rough budget. I reply to every message within one working day.",
-    "email": "Email me",
-    "whatsapp": "WhatsApp",
-    "copy": "Copy email",
-    "copied": "Copied",
+    "letter": {
+      "label": "Write to me",
+      "hello": "Hi Mohammed,",
+      "lines": {
+        "name": {
+          "text": "I'm",
+          "example": "your name"
+        },
+        "project": {
+          "text": "I want to make",
+          "example": "a website, a brand, an app"
+        },
+        "when": {
+          "text": "I need it by",
+          "example": "next month"
+        },
+        "budget": {
+          "text": "My budget is around",
+          "example": "a rough number"
+        }
+      },
+      "subject": "New project",
+      "from": "from",
+      "send": "Send by email",
+      "whatsapp": "Send on WhatsApp",
+      "how": "Both open with the letter already written. You press send.",
+      "sent": {
+        "email": "Your email app should be open now. If nothing happened, copy the letter and send it to the address below.",
+        "whatsapp": "WhatsApp should be open in a new tab with your letter in it."
+      },
+      "copy": "Copy the letter",
+      "copied": "Letter copied",
+      "failed": "Couldn't copy it"
+    },
+    "email": {
+      "copy": "Copy the address",
+      "copied": "Address copied",
+      "failed": "Couldn't copy it"
+    },
+    "whatsapp": "Message me on WhatsApp",
     "opensInNewTab": "opens in a new tab"
   },
   "footer": {
-    "rights": "All rights reserved",
     "social": "Social",
     "backToTop": "Back to top"
   },
@@ -168,12 +203,10 @@
     "opensInNewTab": "opens in a new tab",
     "categories": {
       "waco": "Corporate site + admin",
+      "bilahodoud": "Charity site + dashboard",
       "teryaq": "EdTech platform",
       "khidmty": "Marketplace",
-      "civicmind": "AI platform",
-      "onyx": "E-commerce",
-      "saleh": "Portfolio",
-      "eyad": "Portfolio"
+      "saleh": "Portfolio"
     }
   }
 }

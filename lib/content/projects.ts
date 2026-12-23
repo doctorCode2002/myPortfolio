@@ -9,8 +9,7 @@ import type { ServiceId } from "./services";
  * work index at full width.
  */
 
-export type ProjectId =
-  "waco" | "teryaq" | "khidmty" | "civicmind" | "onyx" | "saleh" | "eyad";
+export type ProjectId = "waco" | "bilahodoud" | "teryaq" | "khidmty" | "saleh";
 
 export type Project = {
   id: ProjectId;
@@ -40,6 +39,15 @@ export const PROJECTS: readonly Project[] = [
     featured: true,
   },
   {
+    id: "bilahodoud",
+    href: "https://bilahodoud.org",
+    image: "/work/bilahodoud.webp",
+    ratio: 16 / 10,
+    frameworks: ["Next.js", "Payload", "GSAP"],
+    services: ["web", "uiux"],
+    year: "2026",
+  },
+  {
     id: "teryaq",
     href: "https://teryaq-med.com",
     image: "/assets/work/teryaq.webp",
@@ -59,24 +67,6 @@ export const PROJECTS: readonly Project[] = [
     year: "2026",
   },
   {
-    id: "civicmind",
-    href: "https://municipal-ai-system2.vercel.app/",
-    image: "/assets/work/civicmind.webp",
-    ratio: 16 / 9,
-    frameworks: ["React", "Tailwind CSS", "GSAP", "Python"],
-    services: ["web", "aiWorkflows"],
-    year: "2025",
-  },
-  {
-    id: "onyx",
-    href: "https://e-commerce-pink-iota.vercel.app/",
-    image: "/assets/work/onyx.webp",
-    ratio: 16 / 9,
-    frameworks: ["React", "GSAP", "Motion"],
-    services: ["web", "animation"],
-    year: "2025",
-  },
-  {
     id: "saleh",
     href: "https://salehaburayya.com",
     image: "/assets/work/saleh.webp",
@@ -84,15 +74,6 @@ export const PROJECTS: readonly Project[] = [
     frameworks: ["React", "Tailwind CSS", "GSAP"],
     services: ["web", "animation"],
     year: "2026",
-  },
-  {
-    id: "eyad",
-    href: "https://olive-weasel-365141.hostingersite.com/",
-    image: "/assets/work/eyad.webp",
-    ratio: 16 / 9,
-    frameworks: ["React", "Tailwind CSS", "GSAP"],
-    services: ["web"],
-    year: "2024",
   },
 ] as const;
 

@@ -77,7 +77,7 @@ const FONT_VARS = [
   .join(" ");
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0c",
+  themeColor: "#0e0f14",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -128,6 +128,7 @@ export default async function LocaleLayout({
     <html
       lang={HTML_LANG[locale]}
       dir={dirFor(locale)}
+      data-theme="dark"
       suppressHydrationWarning
       className={FONT_VARS}
     >
@@ -152,7 +153,7 @@ export default async function LocaleLayout({
             name={s.brand.name}
             year={String(new Date().getFullYear())}
           />
-          <SiteHeader locale={locale} studio={s} />
+          <SiteHeader studio={s} />
           {children}
           <SiteFooter studio={s} />
           <Grain />

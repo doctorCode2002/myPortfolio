@@ -1,15 +1,12 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { BrandMark } from "./brand-mark";
 import { SiteMenu } from "./site-menu";
-import { SITE_ROUTES, isActivePath } from "./site-nav";
+import { NAV_SECTIONS, useActiveSection } from "./site-nav";
 import { ThemeToggle } from "./theme-toggle";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
-import { localePath, type Locale } from "@/lib/i18n";
 
 type Studio = Dictionary["studio"];
 
@@ -18,14 +15,8 @@ type Studio = Dictionary["studio"];
  * and returns on any scroll up. Below `lg` the links and the contact button
  * move into a full-screen menu (site-menu.tsx).
  */
-export function SiteHeader({
-  locale,
-  studio,
-}: {
-  locale: Locale;
-  studio: Studio;
-}): ReactNode {
-  const pathname = usePathname();
+export function SiteHeader({ studio }: { studio: Studio }): ReactNode {
+  const active = useActiveSection();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const lastY = useRef(0);
@@ -79,9 +70,6 @@ export function SiteHeader({
     };
   }, []);
 
-  const home = localePath(locale, "/");
-  const contactHref = `${pathname}#contact`;
-
   return (
     <header
       onFocusCapture={() => setHidden(false)}
@@ -91,29 +79,29 @@ export function SiteHeader({
       } ${scrolled ? "border-line bg-background border-b" : "bg-background border-b border-transparent"}`}
     >
       <div className="flex h-16 w-full items-center justify-between gap-4 px-5 sm:h-[72px] sm:px-10">
-        <Link href={home} className="text-mark" aria-label={studio.brand.name}>
+        <a href="#top" className="text-mark" aria-label={studio.brand.name}>
           <BrandMark className="size-9 sm:size-10" />
-        </Link>
+        </a>
 
         <nav aria-label={t.label} className="hidden lg:block">
           <ul className="flex items-center gap-8 text-[15px] font-medium lg:gap-10">
-            {SITE_ROUTES.map((r) => {
-              const active = isActivePath(pathname, r.path);
+            {NAV_SECTIONS.map((id) => {
+              const here = id === active;
               return (
-                <li key={r.key}>
-                  <Link
-                    href={localePath(locale, r.path)}
-                    aria-current={active ? "page" : undefined}
-                    className={`hover:text-mark relative py-2 transition-colors ${active ? "text-mark" : ""}`}
+                <li key={id}>
+                  <a
+                    href={`#${id}`}
+                    aria-current={here ? "location" : undefined}
+                    className={`hover:text-mark relative py-2 transition-colors ${here ? "text-mark" : ""}`}
                   >
-                    {t[r.key]}
-                    {active ? (
+                    {t[id]}
+                    {here ? (
                       <span
                         className="bg-mark absolute -bottom-0.5 left-0 size-1.5"
                         aria-hidden="true"
                       />
                     ) : null}
-                  </Link>
+                  </a>
                 </li>
               );
             })}
@@ -123,12 +111,12 @@ export function SiteHeader({
         <div className="flex items-center gap-2">
           <ThemeToggle label={studio.theme.dark} />
           <a
-            href={contactHref}
+            href="#contact"
             className="bg-pen hover:bg-foreground hover:text-background ml-2 hidden px-4 py-2.5 text-[15px] leading-none font-medium text-white transition-colors lg:inline-block"
           >
             {t.cta}
           </a>
-          <SiteMenu locale={locale} studio={studio} pathname={pathname} />
+          <SiteMenu studio={studio} active={active} />
         </div>
       </div>
     </header>

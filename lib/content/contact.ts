@@ -4,11 +4,10 @@ export const CV_PATH = "/assets/CV.pdf";
 
 /**
  * WhatsApp number in international format, digits only (e.g. "9665XXXXXXXX").
- * Gulf clients strongly prefer WhatsApp for first contact; the button renders
- * only when this is set, so it is safe to leave null until the number is known.
- * TODO(owner): fill in.
+ * Gulf clients strongly prefer WhatsApp for first contact; the buttons render
+ * only when this is set.
  */
-export const WHATSAPP_NUMBER: string | null = null;
+export const WHATSAPP_NUMBER: string | null = "972592607179";
 
 export function whatsappHref(number: string, text?: string): string {
   const q = text ? `?text=${encodeURIComponent(text)}` : "";
