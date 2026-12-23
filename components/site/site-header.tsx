@@ -7,29 +7,49 @@ import { SiteMenu } from "./site-menu";
 import { NAV_SECTIONS, useActiveSection } from "./site-nav";
 import { ThemeToggle } from "./theme-toggle";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
+import { STRIKES } from "@/components/home/hero-art";
 
 type Studio = Dictionary["studio"];
 
+/** Drawn round the place you are, with the end of the line past its start. */
+function PenCircle(): ReactNode {
+  return (
+    <svg
+      viewBox="0 0 100 44"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      className="pen-circle"
+    >
+      <path
+        d="M80 6C58-1 24 1 10 11-3 21 3 36 27 40c24 4 57 2 67-10C103 18 88 6 62 3.5c-11-1-22-.5-32 2"
+        pathLength={1}
+      />
+    </svg>
+  );
+}
+
 /**
- * Fixed header, in the "Blue pen" identity. It slides away while scrolling down
- * and returns on any scroll up. Below `lg` the links and the contact button
- * move into a full-screen menu (site-menu.tsx).
+ * Fixed header, in the "Blue pen" identity: three loose blocks with the page
+ * between them. The pen circles the section you are in. Scrolling down leaves
+ * only that one on screen; scrolling up, hover or the keyboard brings the rest
+ * back (globals.css under "site bar"). Below `lg` the links and the contact
+ * button move into a full-screen menu (site-menu.tsx).
  */
 export function SiteHeader({ studio }: { studio: Studio }): ReactNode {
   const active = useActiveSection();
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
+  const [folded, setFolded] = useState(false);
   const lastY = useRef(0);
   const t = studio.nav;
 
-  // Hide while scrolling down, show while scrolling up. Decided by direction
+  // Fold while scrolling down, unfold while scrolling up. Decided by direction
   // with a dead zone, not by per-event deltas: smooth scrolling emits many
   // tiny steps as it eases, and reacting to each one made the bar flicker.
   // `anchor` is where the current scroll direction began; the bar only
   // changes state after travelling SLACK px from it in one direction.
   useEffect(() => {
     const SLACK = 12;
-    const ALWAYS_SHOWN_ABOVE = 120;
+    const ALWAYS_OPEN_ABOVE = 120;
     let anchor = window.scrollY;
     let goingDown = false;
     let raf = 0;
@@ -41,8 +61,8 @@ export function SiteHeader({ studio }: { studio: Studio }): ReactNode {
       lastY.current = y;
       setScrolled(y > 24);
 
-      if (y <= ALWAYS_SHOWN_ABOVE) {
-        setHidden(false);
+      if (y <= ALWAYS_OPEN_ABOVE) {
+        setFolded(false);
         anchor = y;
         return;
       }
@@ -53,8 +73,8 @@ export function SiteHeader({ studio }: { studio: Studio }): ReactNode {
         goingDown = down;
         anchor = last;
       }
-      if (down && y - anchor > SLACK) setHidden(true);
-      else if (!down && anchor - y > SLACK) setHidden(false);
+      if (down && y - anchor > SLACK) setFolded(true);
+      else if (!down && anchor - y > SLACK) setFolded(false);
     };
 
     const onScroll = (): void => {
@@ -72,52 +92,63 @@ export function SiteHeader({ studio }: { studio: Studio }): ReactNode {
 
   return (
     <header
-      onFocusCapture={() => setHidden(false)}
       style={{ viewTransitionName: "site-header" }}
-      className={`theme-paper font-brand fixed inset-x-0 top-0 z-[90] transition-[transform,background-color,border-color] duration-500 ease-[cubic-bezier(.2,.7,.1,1)] ${
-        hidden ? "-translate-y-full" : "translate-y-0"
-      } ${scrolled ? "border-line bg-background border-b" : "bg-background border-b border-transparent"}`}
+      data-folded={folded || undefined}
+      data-lifted={scrolled || undefined}
+      className="site-bar theme-paper font-brand"
     >
-      <div className="flex h-16 w-full items-center justify-between gap-4 px-5 sm:h-[72px] sm:px-10">
-        <a href="#top" className="text-mark" aria-label={studio.brand.name}>
-          <BrandMark className="size-9 sm:size-10" />
-        </a>
+      <a
+        href="#top"
+        className="bar-block bar-logo text-mark"
+        aria-label={studio.brand.name}
+      >
+        <BrandMark className="size-9" />
+      </a>
 
-        <nav aria-label={t.label} className="hidden lg:block">
-          <ul className="flex items-center gap-8 text-[15px] font-medium lg:gap-10">
-            {NAV_SECTIONS.map((id) => {
-              const here = id === active;
-              return (
-                <li key={id}>
-                  <a
-                    href={`#${id}`}
-                    aria-current={here ? "location" : undefined}
-                    className={`hover:text-mark relative py-2 transition-colors ${here ? "text-mark" : ""}`}
-                  >
+      <nav aria-label={t.label} className="bar-block bar-links">
+        <ul className="flex text-[15px] font-medium">
+          {NAV_SECTIONS.map((id) => (
+            <li key={id} className="bar-fold">
+              <div>
+                <a
+                  href={`#${id}`}
+                  aria-current={id === active ? "location" : undefined}
+                  className="bar-link"
+                >
+                  <span className="bar-word">
                     {t[id]}
-                    {here ? (
-                      <span
-                        className="bg-mark absolute -bottom-0.5 left-0 size-1.5"
-                        aria-hidden="true"
-                      />
-                    ) : null}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+                    <svg
+                      viewBox="-30 85 1060 105"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                      className="bar-stroke"
+                    >
+                      <path d={STRIKES[0]} fill="currentColor" />
+                    </svg>
+                  </span>
+                  <PenCircle />
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-        <div className="flex items-center gap-2">
-          <ThemeToggle label={studio.theme.dark} />
-          <a
-            href="#contact"
-            className="bg-pen hover:bg-foreground hover:text-background ml-2 hidden px-4 py-2.5 text-[15px] leading-none font-medium text-white transition-colors lg:inline-block"
-          >
-            {t.cta}
-          </a>
-          <SiteMenu studio={studio} active={active} />
+      <div className="bar-block bar-end">
+        <div className="bar-fold">
+          <div>
+            <ThemeToggle label={studio.theme.dark} />
+          </div>
         </div>
+        <a
+          href="#contact"
+          aria-current={active === "contact" ? "location" : undefined}
+          className="bar-cta"
+        >
+          {t.cta}
+          <PenCircle />
+        </a>
+        <SiteMenu studio={studio} active={active} />
       </div>
     </header>
   );

@@ -49,6 +49,8 @@ export function SiteMenu({
   const closer = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const t = studio.nav;
+  /** The button says where you are, once you are past the hero. */
+  const place = active === "home" ? null : t[active];
 
   const show = (): void => {
     const d = dialog.current;
@@ -108,10 +110,13 @@ export function SiteMenu({
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-controls="site-menu"
+        aria-label={place ? `${t.menu}: ${place}` : undefined}
         onClick={show}
-        className={`${BUTTON} text-mark lg:hidden`}
+        className={`${BUTTON} text-mark pl-2 lg:hidden`}
       >
-        {t.menu}
+        <span key={active} className="menu-place">
+          {place ?? t.menu}
+        </span>
         <MenuIcon />
       </button>
 

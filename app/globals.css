@@ -804,6 +804,216 @@ html[data-theme="dark"] .hero-fill {
   }
 }
 
+/* ---------------------------------------------------------------- site bar
+   Three blocks that carry their own ground, so the page shows between them.
+   data-lifted: the page has moved under them. data-folded: scrolling down. */
+
+.site-bar {
+  position: fixed;
+  z-index: 90;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  height: 4rem;
+  /* The blocks' own padding and border make up the page margin. */
+  padding-inline: calc(1.25rem - 5px);
+  pointer-events: none;
+}
+
+.bar-block {
+  justify-self: start;
+  padding: 0.25rem;
+  border: 1px solid transparent;
+  background: var(--background);
+  pointer-events: auto;
+  transition:
+    border-color 0.3s,
+    opacity 0.3s,
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.site-bar[data-lifted] .bar-block {
+  border-color: var(--line);
+}
+
+/* The menu opens from inside the bar. */
+.site-menu {
+  pointer-events: auto;
+}
+
+.bar-end {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+}
+
+.site-bar .bar-links,
+.bar-cta {
+  display: none;
+}
+
+.bar-fold {
+  display: grid;
+  grid-template-columns: 1fr;
+  transition:
+    grid-template-columns 0.5s cubic-bezier(0.2, 0.7, 0.1, 1),
+    opacity 0.3s;
+}
+
+.bar-fold > * {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.site-bar[data-folded]:not(:has(.bar-block:hover, :focus-visible)) {
+  .bar-fold:not(:has([aria-current])) {
+    grid-template-columns: 0fr;
+    opacity: 0;
+  }
+
+  .bar-logo,
+  .bar-links:not(:has([aria-current])) {
+    opacity: 0;
+    transform: translateY(-150%);
+  }
+}
+
+.bar-link {
+  position: relative;
+  display: block;
+  padding: 0.6875rem 1.25rem;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.bar-link[aria-current] {
+  color: var(--mark);
+}
+
+.bar-word {
+  position: relative;
+}
+
+/* Inside, because folding clips what sticks out. */
+.bar-fold :focus-visible {
+  outline-offset: -3px;
+}
+
+.bar-stroke {
+  position: absolute;
+  bottom: -0.4em;
+  left: 0;
+  width: 100%;
+  height: 0.28em;
+  color: var(--mark);
+  clip-path: inset(-50% 100% -50% 0);
+  transition: clip-path 0.25s ease-in-out;
+}
+
+@media (hover: hover) {
+  .bar-link:not([aria-current]):hover .bar-stroke {
+    clip-path: inset(-50% 0);
+  }
+}
+
+.bar-cta {
+  position: relative;
+  margin-left: 0.25rem;
+  padding: 0.6875rem 1.25rem;
+  background: var(--pen);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.bar-cta:hover {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+/* In the contact section it is a place like the others: circled, not a button. */
+.bar-cta[aria-current] {
+  background: none;
+  color: var(--mark);
+}
+
+/* The pen lifts off the last place, then goes round the new one. */
+.pen-circle {
+  position: absolute;
+  inset: 0.125rem 0.375rem;
+  width: calc(100% - 0.75rem);
+  height: calc(100% - 0.25rem);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.bar-fold:nth-child(even) .pen-circle {
+  transform: rotate(180deg);
+}
+
+.pen-circle path {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1.1;
+  stroke-dashoffset: 1.1;
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    stroke-dashoffset 0s 0.2s;
+}
+
+[aria-current] > .pen-circle path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    opacity 0.05s 0.15s,
+    stroke-dashoffset 0.6s cubic-bezier(0.5, 0, 0.3, 1) 0.15s;
+}
+
+.menu-place {
+  animation: menu-place 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+@keyframes menu-place {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+}
+
+@media (min-width: 640px) {
+  .site-bar {
+    height: 4.5rem;
+    padding-inline: calc(2.5rem - 5px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-bar {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .site-bar .bar-links,
+  .bar-cta {
+    display: block;
+  }
+
+  .site-bar[data-folded]:not(:has(.bar-block:hover, :focus-visible))
+    .bar-end:not(:has(> [aria-current])) {
+    opacity: 0;
+    transform: translateY(-150%);
+  }
+}
+
 /* ---------------------------------------------------------------- services
    The pen tick, uncovered from left to right as the box is ticked. */
 
@@ -1052,7 +1262,7 @@ html[data-theme="dark"] .hero-fill {
 /* ---------------------------------------------------------------- misc */
 
 .skip-to-content {
-  position: absolute;
+  position: fixed;
   inset-inline-start: -9999px;
   top: 1rem;
   z-index: 10000;
