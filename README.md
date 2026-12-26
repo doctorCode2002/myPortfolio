@@ -41,3 +41,4 @@ CI runs lint, typecheck, build and a format check. Merging to `main` deploys to 
 
 Add its `id` and link in `lib/content/projects.ts`, its words in the dictionaries (`home.proof.fixes`,
 `projects.items`, `workPage.cases`) and an 1800x1125 screenshot at `public/work/<id>.webp`.
+Then list the screenshot in `lib/pictures.json` and run `npm run pictures`, which makes its smaller sizes.

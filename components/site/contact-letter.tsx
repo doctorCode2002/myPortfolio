@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { useState, type ReactNode } from "react";
 
 import { CopyButton } from "./copy-button";
+import { Picture } from "./picture";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import { whatsappHref } from "@/lib/content/contact";
 
@@ -73,7 +73,7 @@ export function ContactLetter({
     >
       <div className="stamp" data-sent={sent ?? undefined} aria-hidden="true">
         <div className="stamp-paper bg-pen">
-          <Image src="/intro/chrome.webp" alt="" width={1200} height={1200} />
+          <Picture name="/intro/chrome" alt="" sizes="6rem" />
         </div>
         <svg viewBox="0 0 200 100" className="postmark text-foreground">
           <g fill="none" stroke="currentColor" strokeWidth="3">

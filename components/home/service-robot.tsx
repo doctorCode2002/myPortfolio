@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
+import { Picture, type PictureName } from "@/components/site/picture";
 import { isMotionAllowed } from "@/lib/motion";
 import {
   SERVICE_IDS,
@@ -10,19 +10,16 @@ import {
   type ServiceId,
 } from "@/lib/content/services";
 
-const ROBOTS: Record<
-  ServiceId,
-  { src: string; width: number; height: number }
-> = {
-  logo: { src: "/robots/logo.webp", width: 900, height: 1203 },
-  identity: { src: "/robots/cap.webp", width: 808, height: 931 },
-  aiDesign: { src: "/robots/prints.webp", width: 900, height: 1097 },
-  video: { src: "/robots/camera.webp", width: 560, height: 769 },
-  animation: { src: "/robots/juggle.webp", width: 1000, height: 1165 },
-  uiux: { src: "/robots/wireframe.webp", width: 1000, height: 1109 },
-  web: { src: "/robots/laptop.webp", width: 755, height: 878 },
-  mobile: { src: "/robots/phone.webp", width: 1000, height: 654 },
-  aiWorkflows: { src: "/robots/paper.webp", width: 900, height: 1291 },
+const ROBOTS: Record<ServiceId, PictureName> = {
+  logo: "/robots/logo",
+  identity: "/robots/cap",
+  aiDesign: "/robots/prints",
+  video: "/robots/camera",
+  animation: "/robots/juggle",
+  uiux: "/robots/wireframe",
+  web: "/robots/laptop",
+  mobile: "/robots/phone",
+  aiWorkflows: "/robots/paper",
 };
 
 /**
@@ -100,8 +97,8 @@ export function ServiceStage({
           data-on={id === on || undefined}
           className={`service-robot service-robot-${id}`}
         >
-          <Image
-            {...ROBOTS[id]}
+          <Picture
+            name={ROBOTS[id]}
             alt=""
             loading={near ? "eager" : "lazy"}
             sizes="(min-width: 1024px) 40vw, 46vw"
