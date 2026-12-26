@@ -15,6 +15,7 @@ import {
 
 import { QuoteSlip } from "./quote-slip";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
+import { Picture } from "@/components/site/picture";
 import Stack from "@/components/vendor/reactbits/Stack";
 import { EMAIL } from "@/lib/content/contact";
 import { isMotionAllowed } from "@/lib/motion";
@@ -30,7 +31,7 @@ const LOGOS: Record<string, string> = {
   Git: "/logos/git.svg",
 };
 /** AI has no logo of its own, so the robot from the hero stands in. */
-const ROBOT = "/hero/robot.webp";
+const ROBOT = "/hero/robot";
 
 /** Centre line of the chrome line, in thousandths of its picture's width. */
 const LINE =
@@ -101,15 +102,22 @@ function Lessons({ lessons }: { lessons: Copy["lessons"] }): ReactNode {
               onClick={() => pick(i)}
               className="lesson"
             >
-              <Image
-                src={logo ?? ROBOT}
-                alt=""
-                width={logo ? 24 : 1500}
-                height={logo ? 24 : 2039}
-                sizes="8rem"
-                unoptimized={!!logo}
-                className="lesson-logo"
-              />
+              {logo ? (
+                <Image
+                  src={logo}
+                  alt=""
+                  width={24}
+                  height={24}
+                  className="lesson-logo"
+                />
+              ) : (
+                <Picture
+                  name={ROBOT}
+                  alt=""
+                  sizes="8rem"
+                  className="lesson-logo"
+                />
+              )}
               <span className="lesson-word">{l.word}</span>{" "}
               <span className="lesson-note">{l.note}</span>
             </button>

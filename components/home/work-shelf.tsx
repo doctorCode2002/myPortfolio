@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import {
   useEffect,
   useRef,
@@ -11,10 +10,12 @@ import {
 } from "react";
 
 import { Correction } from "./correction";
+import { Picture } from "@/components/site/picture";
+import type { ProjectId } from "@/lib/content/projects";
 import { isMotionAllowed } from "@/lib/motion";
 
 type Case = {
-  id: string;
+  id: ProjectId;
   href: string;
   name: string;
   outcome: string;
@@ -108,11 +109,9 @@ export function WorkShelf({
             className="case-panel"
             style={{ "--column": i + 1 } as CSSProperties}
           >
-            <Image
-              src={`/work/${c.id}.webp`}
+            <Picture
+              name={`/work/${c.id}`}
               alt={c.fix.alt}
-              width={1800}
-              height={1125}
               sizes="(min-width: 1200px) 58vw, (min-width: 860px) 44rem, 82vw"
               draggable={false}
               className="case-image"

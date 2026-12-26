@@ -12,11 +12,10 @@ const OLD_PAGES = {
 const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
   reactStrictMode: true,
-  images: {
-    // AVIF first: about a fifth smaller than WebP for the same picture.
-    formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 2678400, // 31 days
-  },
+  // Never Vercel's image optimizer: past the plan's monthly limit it answers
+  // 402, and the headers below let browsers keep that answer. Photos use
+  // components/site/picture.tsx, which has its sizes ready made.
+  images: { unoptimized: true },
   // Files in public/ are otherwise checked again on every visit, and the hero
   // alone has 48 pictures. To replace one within a day, give it a new name.
   headers: async () => [

@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, type ReactNode } from "react";
 
 import { STRIKES } from "./hero-art";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
+import { Picture } from "@/components/site/picture";
 
 /** The pen's tip in hand.webp, as a share of its width and height. */
 const TIP = { x: 0.055, y: 0.238 };
@@ -235,11 +235,9 @@ export function TodoStage({
           aria-hidden="true"
           className="todo-hand pointer-events-none absolute top-0 left-0 origin-[5.5%_23.8%] will-change-transform"
         >
-          <Image
-            src="/ai/hand.webp"
+          <Picture
+            name="/ai/hand"
             alt=""
-            width={1100}
-            height={1956}
             sizes="(min-width: 640px) 54rem, 136vw"
             className="h-auto w-full"
           />

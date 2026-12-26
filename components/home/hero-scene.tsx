@@ -14,6 +14,7 @@ import { STROKE_BOX, STROKE_PATH } from "./hero-art";
 import { DRIFT_ENDS } from "./hero-era";
 import { PenStroke } from "./pen-stroke";
 import { useIntroReveal } from "./use-intro-reveal";
+import { Picture } from "@/components/site/picture";
 import { useMotionAllowed } from "@/lib/motion";
 
 /** How far the scene follows the pointer, in px, at the edge of the screen. */
@@ -78,12 +79,12 @@ export function HeroScene(): ReactNode {
       className="hero-scene pointer-events-none absolute end-0 aspect-[1500/2039]"
     >
       <div ref={robot} className="hero-robot absolute inset-0">
-        <Image
-          src="/hero/robot.webp"
+        <Picture
+          name="/hero/robot"
           alt=""
-          width={1500}
-          height={2039}
-          preload
+          // No preload: the browser finds it as early by itself.
+          loading="eager"
+          fetchPriority="high"
           sizes="(min-width: 1200px) and (min-aspect-ratio: 1/1) min(46vw, 72vh), min(80vw, 42vh)"
           className="size-full"
         />
