@@ -137,7 +137,7 @@
       "mobile": {
         "title": "Mobile Development",
         "body": "Cross-platform iOS and Android apps that share one codebase and still feel native.",
-        "tags": ["React Native", "Expo", "iOS · Android"]
+        "tags": ["Flutter", "Dart", "iOS · Android"]
       },
       "aiWorkflows": {
         "title": "AI Workflows & Automation",
