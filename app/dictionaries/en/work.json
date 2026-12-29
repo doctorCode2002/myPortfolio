@@ -43,7 +43,7 @@
   "cases": {
     "waco": {
       "role": "Design and full-stack development",
-      "challenge": "An industrial and engineering consultancy in Riyadh needed a site that worked first in Arabic, read just as well in English and Chinese, and could be updated by its own team without a developer.",
+      "challenge": "A Riyadh company in feasibility studies and industrial project development needed a site that worked first in Arabic, read just as well in English and Chinese, and could be updated by its own team without a developer.",
       "approach": "An Arabic-first, right-to-left Next.js front end with full English and Chinese, light and dark themes, two structured lead forms, and a Filament admin over Laravel where the team manages services, projects, partners, people, the blog, news and testimonials.",
       "outcome": "One site in three languages that the WACO team runs themselves: new projects, news and testimonials go live from the admin, with no code changes."
     },
